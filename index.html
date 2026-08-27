@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Solo Economy Wiki</title>
+  <meta name="description" content="Přehledná wiki pro Solo Economy Fabric 1.21.1: commandy, ekonomika, progression, vault, bank, Black Market, hideouty a raidy." />
+  <style>
+    :root{
+      --bg:#090d12;--panel:#10161f;--panel2:#151d28;--line:#263241;--text:#eef4fb;--muted:#9aa9bb;
+      --gold:#ffb300;--gold2:#ffd166;--aqua:#52d9ff;--green:#68e083;--red:#ff6b6b;--purple:#c77dff;
+      --shadow:0 18px 50px rgba(0,0,0,.28);--radius:16px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(circle at 85% -10%,rgba(255,179,0,.10),transparent 28%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+    a{color:var(--aqua);text-decoration:none} a:hover{text-decoration:underline}
+    code{font-family:Consolas,ui-monospace,SFMono-Regular,monospace;background:#080c11;border:1px solid var(--line);padding:.16rem .38rem;border-radius:6px;color:#e7f7ff}
+    .layout{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);background:rgba(10,14,20,.96);backdrop-filter:blur(14px);overflow:auto;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;margin:2px 6px 18px}.cube{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#ffca3a,#f28c00);color:#111;font-size:22px;box-shadow:0 8px 28px rgba(255,179,0,.22)}
+    .brand strong{font-size:17px;letter-spacing:.6px}.brand small{display:block;color:var(--muted);font-size:12px}.version{display:inline-block;margin-top:4px;padding:1px 7px;border:1px solid #694b00;border-radius:999px;color:var(--gold2);background:#231a04;font-size:11px}
+    .search{width:100%;background:#0a0f15;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 12px;outline:none;margin-bottom:15px}.search:focus{border-color:#7c5b0b;box-shadow:0 0 0 3px rgba(255,179,0,.08)}
+    nav a{display:block;padding:8px 10px;border-radius:9px;color:#b8c5d3;margin:2px 0;font-size:14px}nav a:hover,nav a.active{background:#182230;color:#fff;text-decoration:none}nav .group{margin:14px 10px 5px;color:#6e8094;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
+    main{max-width:1180px;width:100%;padding:44px 48px 90px}.hero{padding:34px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(255,179,0,.10),rgba(82,217,255,.05) 45%,rgba(16,22,31,.96));box-shadow:var(--shadow);margin-bottom:28px}.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1;margin:.25em 0 .25em}.hero p{max-width:800px;color:#b8c5d3;font-size:17px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#161e29;color:#fff;font-weight:700}.btn.primary{background:linear-gradient(180deg,#ffc12b,#df9400);color:#161008;border-color:#ffca45}.btn:hover{text-decoration:none;transform:translateY(-1px)}
+    section{scroll-margin-top:20px;margin:40px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:18px}.section-title h2{font-size:27px;margin:0}.section-title p{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 6;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.13)}.card.third{grid-column:span 4}.card.full{grid-column:1/-1}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:6px 0;color:#b5c1cf}.card ul{margin:10px 0 0;padding-left:19px;color:#bcc7d4}.card li{margin:4px 0}.accent{color:var(--gold2)}.aqua{color:var(--aqua)}.green{color:var(--green)}.purple{color:var(--purple)}.danger{color:var(--red)}
+    .commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cmd{position:relative;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:11px;background:#0d131b;padding:11px 12px}.cmd-main{min-width:0}.cmd code{display:inline-block;color:#7de1ff;font-weight:700;background:transparent;border:0;padding:0;font-size:14px}.cmd p{margin:3px 0 0;color:var(--muted);font-size:12.5px}.copy{flex:0 0 auto;border:1px solid #304052;background:#151e29;color:#c7d4e2;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:12px}.copy:hover{border-color:#58718b;color:#fff}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:650px;background:#0d131b}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #202b38}th{color:#8294a8;text-transform:uppercase;font-size:11px;letter-spacing:.8px;background:#111925}td{color:#c3cfda}tr:last-child td{border-bottom:0}
+    .callout{border-left:3px solid var(--gold);background:#15140f;border-radius:10px;padding:12px 14px;color:#cbd4de}.callout.info{border-left-color:var(--aqua);background:#0e171d}.callout.danger{border-left-color:var(--red);background:#1a1013}.kbd{display:inline-block;padding:1px 6px;border:1px solid #465567;border-bottom-width:2px;border-radius:5px;background:#151d27;font:12px Consolas,monospace;color:#e5edf6}
+    .pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid}.pill.rare{color:#62dbff;border-color:#25556c;background:#0f2731}.pill.legendary{color:#ffd34e;border-color:#65551f;background:#29230c}.pill.mythic{color:#e4a8ff;border-color:#5b386c;background:#28152e}
+    .hidden-search{display:none!important}.empty{display:none;border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted);margin-top:15px}.empty.show{display:block}
+    footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:#718296;font-size:13px}.mobile-top{display:none}
+    @media(max-width:900px){.layout{display:block}aside{position:fixed;left:-310px;width:285px;transition:left .2s ease;box-shadow:20px 0 60px rgba(0,0,0,.4)}aside.open{left:0}.mobile-top{display:flex;position:sticky;top:0;z-index:15;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(9,13,18,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.mobile-top button{border:1px solid var(--line);background:#151d28;color:#fff;border-radius:8px;padding:7px 10px}main{padding:24px 16px 70px}.hero{padding:23px}.card,.card.third{grid-column:1/-1}.commands{grid-template-columns:1fr}}
+    @media(max-width:550px){.cmd{align-items:flex-start}.section-title{display:block}.section-title p{margin-top:4px}.hero h1{font-size:37px}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar">
+    <div class="brand"><div class="cube">◆</div><div><strong>SOLO ECONOMY</strong><small>Community Wiki</small><span class="version">v1.4 • Fabric 1.21.1</span></div></div>
+    <input id="search" class="search" type="search" placeholder="Hledat command nebo systém…" autocomplete="off" />
+    <nav id="nav">
+      <div class="group">Start</div>
+      <a href="#overview">Přehled</a><a href="#quickstart">Quick Start</a><a href="#commands">Commandy</a>
+      <div class="group">Core</div>
+      <a href="#economy">Ekonomika</a><a href="#auction">Auction House & Orders</a><a href="#progression">Levely, Skills & Prestige</a><a href="#shards">Shards, Relics & Crates</a>
+      <div class="group">World</div>
+      <a href="#events">World Events & Rare Loot</a><a href="#collections">Bounties & Collections</a><a href="#blackmarket">Black Market & Contracts</a>
+      <div class="group">Base</div>
+      <a href="#base">Base Upgrades</a><a href="#vault">Ender Vault & Bank</a><a href="#hideout">Hideouts, Threat & Raids</a>
+      <div class="group">Help</div>
+      <a href="#helpr">/helpr & GitHub Pages</a>
+    </nav>
+  </aside>
+
+  <div>
+    <div class="mobile-top"><strong>SOLO ECONOMY WIKI</strong><button id="menuBtn">☰ Menu</button></div>
+    <main>
+      <header class="hero searchable" id="overview">
+        <div class="eyebrow">Singleplayer SMP progression</div>
+        <h1>Solo Economy Wiki</h1>
+        <p>Všechny důležité commandy a systémy na jednom místě. Economy, NPC Auction House, Buy Orders, Shards, Crates, Prestige, Bank, Ender Vault, Black Market i nový Hideout / Raid systém.</p>
+        <div class="hero-actions"><a class="btn primary" href="#commands">⌨ Commandy</a><a class="btn" href="#hideout">🛡 Hideout & Raids</a><a class="btn" href="#base">🏠 Base Upgrades</a></div>
+      </header>
+
+      <section id="quickstart" class="searchable">
+        <div class="section-title"><div><h2>Quick Start</h2><p>Co dělat po založení světa.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>1. Rozjeď cashflow</h3><p>Začni přes <code>/sell</code>, sleduj <code>/prices</code> a plň výhodné <code>/orders</code>.</p></article>
+          <article class="card third"><h3>2. Sleduj trh</h3><p>Kontroluj <code>/ah</code>. Levné NPC nabídky můžeš koupit a později otočit.</p></article>
+          <article class="card third"><h3>3. Investuj</h3><p>Shards dávej do reliců, miliony do <code>/base</code>, Banky, Scanneru a Ender Vaultu.</p></article>
+          <article class="card third"><h3>4. Progres</h3><p>Leveluj, utrácej Skill Pointy a od lvl 50 můžeš použít Prestige.</p></article>
+          <article class="card third"><h3>5. Endgame</h3><p>Farm rare drops, bossy, crates, Black Market a timed Contracts.</p></article>
+          <article class="card third"><h3>6. Schovej base</h3><p>Stoupni do středu bunkru a dej <code>/hideout set</code>. Od té chvíle má poloha base skutečný význam.</p></article>
+        </div>
+      </section>
+
+      <section id="commands">
+        <div class="section-title"><div><h2>Commandy</h2><p>Klikni na Copy nebo command označ a zkopíruj.</p></div></div>
+        <div class="commands" id="commandGrid">
+          <div class="cmd searchable"><div class="cmd-main"><code>/bal</code><p>Aktuální balance. Alias: /balance</p></div><button class="copy" data-copy="/bal">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/sell</code><p>Prodá stack v hlavní ruce systému.</p></div><button class="copy" data-copy="/sell">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/sell all</code><p>Prodá všechny podporované suroviny v inventáři.</p></div><button class="copy" data-copy="/sell all">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/prices</code><p>Aktuální systémové výkupní ceny.</p></div><button class="copy" data-copy="/prices">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/ah</code><p>Otevře autonomní NPC Auction House.</p></div><button class="copy" data-copy="/ah">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/ah sell &lt;price&gt;</code><p>Vystaví držený stack za tvoji cenu.</p></div><button class="copy" data-copy="/ah sell ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/ah buy &lt;id&gt;</code><p>Koupí aukci podle ID.</p></div><button class="copy" data-copy="/ah buy ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/ah cancel &lt;id&gt;</code><p>Zruší tvoji aukci.</p></div><button class="copy" data-copy="/ah cancel ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/ah claim</code><p>Vyzvedne expirované / vrácené aukce.</p></div><button class="copy" data-copy="/ah claim">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/orders</code><p>GUI aktuálních NPC Buy Orders.</p></div><button class="copy" data-copy="/orders">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/orders list</code><p>Textový seznam Buy Orders.</p></div><button class="copy" data-copy="/orders list">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/orders fill &lt;id&gt; [amount]</code><p>Prodá itemy do konkrétní poptávky.</p></div><button class="copy" data-copy="/orders fill ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/shards</code><p>Ukáže počet Shards.</p></div><button class="copy" data-copy="/shards">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/shardshop</code><p>Relic shop za Shards.</p></div><button class="copy" data-copy="/shardshop">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/crates</code><p>Rare / Legendary / Mythic crates. Alias: /crate</p></div><button class="copy" data-copy="/crates">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/keys</code><p>Počet Rare / Legendary / Mythic Keys.</p></div><button class="copy" data-copy="/keys">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/bounties</code><p>Daily + Weekly bounty board. Alias: /bounty</p></div><button class="copy" data-copy="/bounties">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/profile</code><p>Profil: level, XP, tag, finance a progression.</p></div><button class="copy" data-copy="/profile">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/tags</code><p>Seznam tagů a unlocků.</p></div><button class="copy" data-copy="/tags">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/tag &lt;name&gt;</code><p>Nasadí odemčený tag.</p></div><button class="copy" data-copy="/tag ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/hud [on|off]</code><p>Zapne / vypne economy sidebar.</p></div><button class="copy" data-copy="/hud">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/skills</code><p>Mining / Trading / Hunting skill tree. Alias: /skilltree</p></div><button class="copy" data-copy="/skills">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/prestige</code><p>Prestige info; <code>/prestige confirm</code> od lvl 50.</p></div><button class="copy" data-copy="/prestige">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/collections</code><p>Lifetime stats + achievements. Alias: /collection /achievements</p></div><button class="copy" data-copy="/collections">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/relics</code><p>Aktivní relic bonusy.</p></div><button class="copy" data-copy="/relics">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/base</code><p>Permanentní Base Upgrades. Alias: /upgrades</p></div><button class="copy" data-copy="/base">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/bank</code><p>Bankovní GUI a úročení.</p></div><button class="copy" data-copy="/bank">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/bank deposit &lt;amount|all&gt;</code><p>Vloží peníze do Banky.</p></div><button class="copy" data-copy="/bank deposit ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/bank withdraw &lt;amount|all&gt;</code><p>Vybere peníze z Banky.</p></div><button class="copy" data-copy="/bank withdraw ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/scanner</code><p>Nejlepší aktuální tržní příležitosti. Alias: /marketscanner</p></div><button class="copy" data-copy="/scanner">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/vault</code><p>Expandable Ender Vault. Alias: /ec /enderchest</p></div><button class="copy" data-copy="/vault">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/vault upgrade</code><p>Koupí další +9 slotů Ender Vaultu.</p></div><button class="copy" data-copy="/vault upgrade">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/vanillaec</code><p>Otevře původní vanilla Ender Chest.</p></div><button class="copy" data-copy="/vanillaec">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/event</code><p>Aktivní World Event / timer. Alias: /events</p></div><button class="copy" data-copy="/event">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/rareloot</code><p>Drop pool ultra-rare itemů.</p></div><button class="copy" data-copy="/rareloot">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/collector</code><p>Prodá World Drops za cash + Shards.</p></div><button class="copy" data-copy="/collector">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/blackmarket</code><p>Dealer během BLACK MARKET. Alias: /dealer</p></div><button class="copy" data-copy="/blackmarket">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/contracts</code><p>Timed Black Market Contracts. Alias: /contract</p></div><button class="copy" data-copy="/contracts">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/hideout</code><p>Hideout Intel GUI. Alias: /security</p></div><button class="copy" data-copy="/hideout">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/hideout set</code><p>Zaregistruje nebo přemístí hlavní Hideout.</p></div><button class="copy" data-copy="/hideout set">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/threat</code><p>Threat, concealment a raid risk.</p></div><button class="copy" data-copy="/threat">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/raid</code><p>Stav aktivního raidu.</p></div><button class="copy" data-copy="/raid">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/raid claim</code><p>Vrátí loot po úspěšné obraně.</p></div><button class="copy" data-copy="/raid claim">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/eco</code><p>Krátký in-game command help.</p></div><button class="copy" data-copy="/eco">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/helpr</code><p>Klikací odkaz na tuto wiki.</p></div><button class="copy" data-copy="/helpr">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/helpr set &lt;url&gt;</code><p>Nastaví GitHub Pages URL bez rebuildu modu.</p></div><button class="copy" data-copy="/helpr set ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/wiki</code><p>Alias pro /helpr.</p></div><button class="copy" data-copy="/wiki">Copy</button></div>
+        </div>
+        <div class="empty" id="empty">Nic jsem pro tento výraz nenašel.</div>
+      </section>
+
+      <section id="economy" class="searchable">
+        <div class="section-title"><div><h2>Ekonomika</h2><p>Základní loop: farm → sell/order → investice → progression.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>Dynamic /sell market</h3><p>Podporované suroviny mají systémovou cenu. Pokud jednu věc masivně prodáváš, její cena klesá a postupně se vrací k normálu. Eventy, relicy, skills a Prestige mohou payout násobit.</p><div class="callout info">Cíl: jedna OP farma nemá navždy tisknout nejlepší peníze.</div></article>
+          <article class="card"><h3>Balance a Economy XP</h3><p>Peníze používáš na AH, Base Upgrades, Banku, Vault a Black Market. Economy XP získáváš hlavně za prodeje, Orders, AH a další ekonomickou aktivitu.</p></article>
+        </div>
+      </section>
+
+      <section id="auction" class="searchable">
+        <div class="section-title"><div><h2>Auction House & Buy Orders</h2><p>Fake server economy bez dalších hráčů.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>NPC Auction House</h3><p>NPC boti automaticky generují aukce, ceny i expirace. Některé nabídky jsou levné, jiné overpriced. Můžeš nakupovat, listovat vlastní stacky a NPC kupci posuzují, zda je tvoje cena rozumná.</p></article>
+          <article class="card"><h3>NPC Buy Orders</h3><p>Orders vytvářejí dočasnou poptávku po konkrétních surovinách. NORMAL / HIGH / RUSH nabídky mohou platit výrazně více než běžný <code>/sell</code>.</p><p class="accent">Tip: před velkým grindem zkontroluj /orders a /scanner.</p></article>
+        </div>
+      </section>
+
+      <section id="progression" class="searchable">
+        <div class="section-title"><div><h2>Levely, Skills & Prestige</h2><p>Dlouhodobý progres mimo samotný balance.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>Level & Tags</h3><p>Každých 5 levelů dostaneš Skill Point. Tagy: <span class="aqua">ROOKIE</span>, MINER, TRADER, GRINDER, MOGUL, TYCOON, MYTHIC a speciální PRESTIGE / COLLECTOR.</p></article>
+          <article class="card third"><h3>Skill Tree</h3><p><b>Mining:</b> +3% mining sell/rank + rare chance.<br><b>Trading:</b> +3% Orders/rank + cashback.<br><b>Hunting:</b> rare mob chance + Shard chance.<br>Max rank každé větve: 5.</p></article>
+          <article class="card third"><h3>Prestige</h3><p>Od lvl 50, max P10. Resetuje jen level + XP. Každý Prestige dává permanentně +5% payout, +5% Economy XP, +2 Skill Points, +50 Shards a +1 Mythic Key.</p></article>
+        </div>
+      </section>
+
+      <section id="shards" class="searchable">
+        <div class="section-title"><div><h2>Shards, Relics & Crates</h2><p>Druhá měna a endgame loot.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>Shard Shop</h3><div class="table-wrap"><table><thead><tr><th>Relic</th><th>Cena</th><th>Bonus</th></tr></thead><tbody>
+            <tr><td>Trader's Charm <span class="pill rare">RARE</span></td><td>15 Shards</td><td>+10% Buy Order payout</td></tr>
+            <tr><td>Miner's Relic <span class="pill rare">EPIC</span></td><td>30</td><td>+15% mining /sell</td></tr>
+            <tr><td>Broker's Seal <span class="pill legendary">LEGENDARY</span></td><td>45</td><td>5% NPC AH cashback</td></tr>
+            <tr><td>Grinder's Idol <span class="pill legendary">LEGENDARY</span></td><td>70</td><td>+15% Economy XP</td></tr>
+          </tbody></table></div></article>
+          <article class="card"><h3>Crates</h3><p>Keys jsou virtuální a nezabírají slot. Key můžeš získat z Bounties / achievementů nebo koupit za Shards.</p><ul><li><span class="pill rare">RARE</span> Key: 8 Shards</li><li><span class="pill legendary">LEGENDARY</span> Key: 25 Shards</li><li><span class="pill mythic">MYTHIC</span> Key: 70 Shards</li></ul><p>Mythic crate může dát Elytru, Netherite, boss trophies nebo unikátní MYTHIC relicy.</p></article>
+          <article class="card full"><h3>Endgame Relics</h3><p><b>Tycoon's Crown [MYTHIC]</b> — +20% payout z /sell a Buy Orders. <b>Shardbound Core [MYTHIC]</b> — +1 Shard za dokončený Order a +2 Shards z bossů.</p></article>
+        </div>
+      </section>
+
+      <section id="events" class="searchable">
+        <div class="section-title"><div><h2>World Events & Rare Loot</h2><p>Svět pravidelně mění to, co se zrovna vyplatí grindit.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>⛏ MINING BOOM</h3><p>+50% mining /sell a 4× Deepcore chance.</p></article>
+          <article class="card third"><h3>📦 ORDER FRENZY</h3><p>+25% Buy Order payout a lepší Shard rewards.</p></article>
+          <article class="card third"><h3>📈 MARKET BOOM</h3><p>+35% na všechny normální /sell prodeje.</p></article>
+          <article class="card third"><h3>☠ HUNTING SEASON</h3><p>4× Hunter's Sigil chance + extra Shards za hostile mobs.</p></article>
+          <article class="card third"><h3>🕶 BLACK MARKET</h3><p>Levnější NPC AH, vzácnější nabídky, Dealer a Contracts.</p></article>
+          <article class="card third"><h3>⏱ Timing</h3><p>První event cca 5–9 min, potom obvykle 24–42 min mezi eventy. Trvání cca 10–16 min.</p></article>
+        </div>
+        <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>World Drop</th><th>Základní šance</th><th>Collector</th></tr></thead><tbody>
+          <tr><td>Deepcore Fragment <span class="pill mythic">MYTHIC</span></td><td>Diamond Ore 1/3000 • Ancient Debris 1/1000</td><td>$75,000 + 12 Shards</td></tr>
+          <tr><td>Hunter's Sigil <span class="pill legendary">LEGENDARY</span></td><td>Hostile mob 1/2500</td><td>$60,000 + 10 Shards</td></tr>
+          <tr><td>Dragon Soul <span class="pill mythic">MYTHIC</span></td><td>Ender Dragon 35%</td><td>$200,000 + 25 Shards</td></tr>
+          <tr><td>Wither Heart <span class="pill mythic">MYTHIC</span></td><td>Wither 25%</td><td>$150,000 + 20 Shards</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="collections" class="searchable">
+        <div class="section-title"><div><h2>Bounties & Collections</h2><p>Krátkodobé cíle + permanentní statistiky.</p></div></div>
+        <div class="grid"><article class="card"><h3>Daily / Weekly Bounties</h3><ul><li>Daily Seller — 256 itemů</li><li>Daily Contractor — 128 itemů do Orders</li><li>Daily Hunter — 50 hostile mobů</li><li>Weekly Order Master — 10 Orders</li><li>Weekly High Roller — vydělej $500k</li><li>Weekly Exterminator — 400 hostile mobů</li></ul></article><article class="card"><h3>Collections / Achievements</h3><p>Lifetime statistiky se nikdy neresetují. Sledují sell itemy, Orders, hostile kills, boss kills, crates a rare drops. Milestones dávají Shards, Keys, Skill Points a speciální tagy.</p></article></div>
+      </section>
+
+      <section id="blackmarket" class="searchable">
+        <div class="section-title"><div><h2>Black Market & Contracts</h2><p>Limitované nabídky jen během BLACK MARKET eventu.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>Black Market Dealer</h3><p>Dealer generuje omezený stock za kombinaci <span class="green">$ + Shards</span>. Může nabídnout Keys, Elytru, Netherite, rare drops a občas i endgame relic.</p><div class="callout">Nákup u Dealera zvyšuje Threat, pokud máš aktivní Hideout.</div></article>
+          <article class="card"><h3>45min Contracts</h3><ul><li><b>Deep Miner:</b> $250k + 5 Shards — +20% mining sell, +50% Deepcore chance.</li><li><b>Market Insider:</b> $300k + 6 Shards — +20% Orders, +5% NPC AH cashback.</li><li><b>Bounty Hunter:</b> $275k + 5 Shards — +50% Sigil chance, 0.5% Shard / hostile kill.</li></ul></article>
+        </div>
+      </section>
+
+      <section id="base" class="searchable">
+        <div class="section-title"><div><h2>Player Base Upgrades</h2><p>Hlavní endgame money sink.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Upgrade</th><th>Rank ceny</th><th>Efekt</th></tr></thead><tbody>
+          <tr><td>Ender Vault</td><td>$50k → $200k → $750k → $2.5M → $8M</td><td>9 → 54 raid-safe slotů</td></tr>
+          <tr><td>Collector Contract</td><td>$250k → $1M → $4M</td><td>+5 / +10 / +15% Collector cash</td></tr>
+          <tr><td>Order Terminal</td><td>$500k → $2M → $7M</td><td>+2 / +4 / +6% Buy Order payout</td></tr>
+          <tr><td>Bank Account</td><td>$300k → $2M → $10M</td><td>větší kapacita + vyšší interest</td></tr>
+          <tr><td>Market Scanner</td><td>$400k → $2.5M → $9M</td><td>AH deal labels → profit → Orders analysis</td></tr>
+          <tr><td>Hideout Security</td><td>$750k → $3M → $12M</td><td>nižší Threat, menší raid loot cap, delší warning</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="vault" class="searchable">
+        <div class="section-title"><div><h2>Ender Vault & Solo Bank</h2><p>Bezpečná vrstva progresu.</p></div></div>
+        <div class="grid"><article class="card"><h3>Expandable Ender Vault</h3><p>Start: 9 slotů. Maximum: 54 slotů. Obsah je oddělený od vanilla Ender Chest a je <span class="green"><b>100% raid-safe</b></span>. Pravý klik na Ender Chest otevírá Vault; Shift + pravý klik / <code>/vanillaec</code> otevře vanilla EC.</p></article><article class="card"><h3>Solo Bank</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Kapacita</th><th>Interest / reálnou hodinu</th></tr></thead><tbody><tr><td>0</td><td>$250k</td><td>0.05%</td></tr><tr><td>1</td><td>$1M</td><td>0.10%</td></tr><tr><td>2</td><td>$10M</td><td>0.15%</td></tr><tr><td>3</td><td>$100M</td><td>0.25%</td></tr></tbody></table></div><p>Offline interest se započítá maximálně za 24 hodin najednou. Bankovní peníze jsou raid-safe.</p></article></div>
+      </section>
+
+      <section id="hideout" class="searchable">
+        <div class="section-title"><div><h2>Hideouts, Threat & Raids</h2><p>Proč se vyplatí bunker, fake loot room a přesouvání base.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>Threat 0–100</h3><p><span class="green">0–24 HIDDEN</span> • 25–49 WATCHED • 50–74 EXPOSED • <span class="danger">75–100 HUNTED</span>.</p><p>Aktivita do 64 bloků od Hideoutu zvyšuje Threat. 128+ bloků pryč nebo jiná dimenze ho postupně snižuje.</p></article>
+          <article class="card"><h3>Concealment</h3><p>Deep bunker má nejnižší signature. Povrchová base, velká koncentrace storage a Beacon tě dělají snadněji dohledatelným.</p><p>Přesun Hideoutu musí být alespoň 96 bloků daleko, má 20min cooldown a sníží Threat o 45%.</p></article>
+          <article class="card"><h3>Scout Parties</h3><p>Od WATCHED mohou přijít Pillager scouti. Když je zlikviduješ včas: -4 Threat. Pokud přežijí, pokusí se najít Hideout.</p></article>
+          <article class="card"><h3>Raids</h3><p>Seriózní riziko začíná od 50 Threat. Raid má 3 vlny, 45min cooldown a u vysokého Threatu může přijít Siege Ravager. Opuštění obrany na 90+ sekund znamená fail.</p></article>
+          <article class="card"><h3>Storage Breach</h3><p>Raid neničí stavbu. Ve finální vlně může zabavit omezený počet itemů z block inventories u Hideout markeru. Bank + Ender Vault jsou vždy safe.</p></article>
+          <article class="card"><h3>Trapped Chest = Decoy</h3><p>Naplněné Trapped Chests jsou cílené <b>před normální storage</b>. Fake loot room může vyčerpat raid loot cap dřív, než se dostanou k důležitým věcem.</p></article>
+        </div>
+        <div class="callout info" style="margin-top:14px"><b>Úspěšná obrana:</b> -30 Threat, 5–8 Shards, +750 Economy XP a zabavené věci jdou do recovery přes <code>/raid claim</code>. Při failu/abandon jsou zabavené stacky ztracené.</div>
+      </section>
+
+      <section id="helpr" class="searchable">
+        <div class="section-title"><div><h2>/helpr & GitHub Pages</h2><p>Wiki se nemusí kompilovat do modu.</p></div></div>
+        <div class="grid"><article class="card full"><h3>Nastavení odkazu ve hře</h3><p>Po publikování této složky přes GitHub Pages zkopíruj veřejnou adresu a jednou spusť:</p><p><code>/helpr set https://TVOJE_JMENO.github.io/solo-economy-wiki/</code></p><p>Od té chvíle <code>/helpr</code> a <code>/wiki</code> vypíšou klikací <b>[ OPEN SOLO ECONOMY WIKI ]</b>. URL se ukládá globálně do <code>.minecraft/config/solo-economy-help-url.txt</code>, takže změna odkazu nevyžaduje nový build modu.</p></article></div>
+      </section>
+
+      <footer>Solo Economy Wiki • Fabric 1.21.1 • Wiki build pro v1.4. Web je čisté HTML/CSS/JS a nevyžaduje žádný backend.</footer>
+    </main>
+  </div>
+</div>
+<script>
+  const search=document.getElementById('search');
+  const searchable=[...document.querySelectorAll('.searchable')];
+  const empty=document.getElementById('empty');
+  search.addEventListener('input',()=>{
+    const q=search.value.trim().toLocaleLowerCase('cs'); let visible=0;
+    searchable.forEach(el=>{const ok=!q||el.textContent.toLocaleLowerCase('cs').includes(q);el.classList.toggle('hidden-search',!ok);if(ok)visible++;});
+    empty.classList.toggle('show',!!q&&visible===0);
+  });
+  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const txt=btn.dataset.copy; try{await navigator.clipboard.writeText(txt);const old=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=old,900);}catch(e){prompt('Zkopíruj command:',txt);}
+  }));
+  const sidebar=document.getElementById('sidebar');document.getElementById('menuBtn').addEventListener('click',()=>sidebar.classList.toggle('open'));
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>sidebar.classList.remove('open')));
+  const navLinks=[...document.querySelectorAll('nav a')];
+  const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-20% 0px -70% 0px'});
+  sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
