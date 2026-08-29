@@ -1,20 +1,14 @@
-# Solo Economy Wiki — GitHub Pages
+# Solo Economy Wiki v2.1
 
-Statická wiki pro Solo Economy Fabric 1.21.1.
+Statická GitHub Pages wiki pro Solo Economy Fabric 1.21.1.
 
-## Publikování přes GitHub Pages
+v2.1 dokumentuje **Story Consequences & Echo Trails**: QUIET/RAIDED/AMBUSH/ECHO Lost Player finales, scavenger ambushe, třetí Ghosttrail Vault, nové `/history` statistiky a všechny starší systémy.
 
-1. Na GitHubu vytvoř veřejný repository, doporučený název: `solo-economy-wiki`.
-2. Nahraj do rootu repository soubory z této složky (`index.html`, `.nojekyll`, README...).
-3. Otevři **Settings → Pages**.
-4. U **Build and deployment** zvol **Deploy from a branch**.
-5. Branch: `main`, folder: `/ (root)` a dej **Save**.
-6. Po chvíli dostaneš adresu ve tvaru:
-   `https://TVOJE_JMENO.github.io/solo-economy-wiki/`
-7. Ve hře jednou spusť:
-   `/helpr set https://TVOJE_JMENO.github.io/solo-economy-wiki/`
-8. Odteď `/helpr` nebo `/wiki` zobrazí klikací odkaz.
+## Update existující GitHub Pages wiki
+Pokud už wiki běží, pouze nahraj obsah této složky přes staré soubory ve stejném repository. URL se nemění a `/helpr set` není potřeba zadávat znovu.
 
-## Editace wiki
-
-Většinu obsahu najdeš přímo v `index.html`. Není potřeba npm, Node.js ani build systém.
+Soubory, které mají být v rootu repository:
+- `index.html`
+- `README.md`
+- `SETUP_GITHUB_PAGES.md`
+- `.nojekyll`
