@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0d1117" />
   <title>Solo Economy Wiki</title>
-  <meta name="description" content="Přehledná wiki pro Solo Economy Fabric 1.21.1: commandy, ekonomika, progression, vault, bank, Black Market, hideouty a raidy." />
+  <meta name="description" content="Přehledná wiki pro Solo Economy Fabric 1.21.1: Hideout Command Center, Abyssal Vault dungeon, World Events 2.0, ekonomika, Gear Forge, Life Insurance, Auction House, boss hunts, exploration a secure trading." />
   <style>
     :root{
       --bg:#090d12;--panel:#10161f;--panel2:#151d28;--line:#263241;--text:#eef4fb;--muted:#9aa9bb;
@@ -38,17 +38,17 @@
 <body>
 <div class="layout">
   <aside id="sidebar">
-    <div class="brand"><div class="cube">◆</div><div><strong>SOLO ECONOMY</strong><small>Community Wiki</small><span class="version">v1.4 • Fabric 1.21.1</span></div></div>
+    <div class="brand"><div class="cube">◆</div><div><strong>SOLO ECONOMY</strong><small>Community Wiki</small><span class="version">v3.0 • Fabric 1.21.1</span></div></div>
     <input id="search" class="search" type="search" placeholder="Hledat command nebo systém…" autocomplete="off" />
     <nav id="nav">
       <div class="group">Start</div>
       <a href="#overview">Přehled</a><a href="#quickstart">Quick Start</a><a href="#commands">Commandy</a>
       <div class="group">Core</div>
-      <a href="#economy">Ekonomika</a><a href="#auction">Auction House & Orders</a><a href="#progression">Levely, Skills & Prestige</a><a href="#shards">Shards, Relics & Crates</a>
+      <a href="#v30">Novinky v3.0</a><a href="#dungeon">Abyssal Vault</a><a href="#v29">v2.9 World Events</a><a href="#v28">v2.8 Risk & Insurance</a><a href="#risk">Death Risk & Insurance</a><a href="#v27">v2.7 Gear Forge</a><a href="#gearprogress">Gear Forge & Gems</a><a href="#v26">v2.6 Endgame</a><a href="#economy">Ekonomika & ceny</a><a href="#trading">Trading & Transactions</a><a href="#wealth">Wealth & Net Worth</a><a href="#auction">Auction House & Orders</a><a href="#progression">Levely, Skills & Prestige</a><a href="#shards">Shards, Relics & Crates</a>
       <div class="group">World</div>
-      <a href="#events">World Events & Rare Loot</a><a href="#collections">Bounties & Collections</a><a href="#blackmarket">Black Market & Contracts</a>
+      <a href="#events">World Events & Rare Loot</a><a href="#exploration">Exploration & Abandoned Bases</a><a href="#stories">Lost Player Stories</a><a href="#collections">Bounties & Collections</a><a href="#blackmarket">Black Market & Contracts</a><a href="#bosses">Boss Hunts</a><a href="#bossgear">Boss Gear</a>
       <div class="group">Base</div>
-      <a href="#base">Base Upgrades</a><a href="#vault">Ender Vault & Bank</a><a href="#hideout">Hideouts, Threat & Raids</a>
+      <a href="#base">Base Upgrades</a><a href="#vault">Ender Vault & Bank</a><a href="#risk">Life Insurance</a><a href="#hideout">Hideout Command Center</a><a href="#dungeon">Abyssal Vault</a>
       <div class="group">Help</div>
       <a href="#helpr">/helpr & GitHub Pages</a>
     </nav>
@@ -60,29 +60,159 @@
       <header class="hero searchable" id="overview">
         <div class="eyebrow">Singleplayer SMP progression</div>
         <h1>Solo Economy Wiki</h1>
-        <p>Všechny důležité commandy a systémy na jednom místě. Economy, NPC Auction House, Buy Orders, Shards, Crates, Prestige, Bank, Ender Vault, Black Market i nový Hideout / Raid systém.</p>
-        <div class="hero-actions"><a class="btn primary" href="#commands">⌨ Commandy</a><a class="btn" href="#hideout">🛡 Hideout & Raids</a><a class="btn" href="#base">🏠 Base Upgrades</a></div>
+        <p>Všechny důležité commandy a systémy na jednom místě. Economy, premium NPC Auction House, Buy Orders, Shards, Crates, Prestige, Bank, Ender Vault, Black Market, Boss Hunts, rozšířený Boss Forge, Worldbreaker 3×3, Boss Slayer, opuštěné player base, Lost Player příběhy, Hideout / Raid systém s bezpečným teleportem, LAN trading, Wealth / Net Worth, kompletní vanilla 1.21.1 price catalog, item Estimated Value tooltip, Gear Forge s Quality/reforges/Gems, Death Risk + Life Insurance, World Events 2.0 s fyzickými Supply Drops, Meteor Crashes a Elite Hunts a nový v3.0 Hideout Command Center s Abyssal Vault dungeonem.</p>
+        <div class="hero-actions"><a class="btn primary" href="#v30">◆ Abyssal Vault v3.0</a><a class="btn" href="#commands">⌨ Commandy</a><a class="btn" href="#hideout">🛡 Hideout & Raids</a><a class="btn" href="#base">🏠 Base Upgrades</a></div>
       </header>
 
       <section id="quickstart" class="searchable">
         <div class="section-title"><div><h2>Quick Start</h2><p>Co dělat po založení světa.</p></div></div>
         <div class="grid">
-          <article class="card third"><h3>1. Rozjeď cashflow</h3><p>Začni přes <code>/sell</code>, sleduj <code>/prices</code> a plň výhodné <code>/orders</code>.</p></article>
+          <article class="card third"><h3>1. Rozjeď cashflow</h3><p>Začni přes <code>/sell</code>, kontroluj držený item přes <code>/price</code>, sleduj <code>/prices</code> / HOT markets a plň výhodné <code>/orders</code>.</p></article>
           <article class="card third"><h3>2. Sleduj trh</h3><p>Kontroluj <code>/ah</code>. Levné NPC nabídky můžeš koupit a později otočit.</p></article>
           <article class="card third"><h3>3. Investuj</h3><p>Shards dávej do reliců, miliony do <code>/base</code>, Banky, Scanneru a Ender Vaultu.</p></article>
           <article class="card third"><h3>4. Progres</h3><p>Leveluj, utrácej Skill Pointy a od lvl 50 můžeš použít Prestige.</p></article>
-          <article class="card third"><h3>5. Endgame</h3><p>Farm rare drops, bossy, crates, Black Market a timed Contracts.</p></article>
+          <article class="card third"><h3>5. Endgame</h3><p>Farm rare drops, crates, Black Market a tři různé Boss Hunts. Hunt permit koupíš u Dealera a fight spustíš přes <code>/boss</code>.</p></article>
           <article class="card third"><h3>6. Schovej base</h3><p>Stoupni do středu bunkru a dej <code>/hideout set</code>. Od té chvíle má poloha base skutečný význam.</p></article>
+          <article class="card third"><h3>7. Prozkoumávej</h3><p>Při cestování dostaneš scavenger leads od stashů až po raided bunkry. Sbírej Map Fragments a slož si <code>/explore jackpot</code>.</p></article>
+          <article class="card third"><h3>8. Obchoduj na LANu</h3><p>Přes <code>/trade &lt;player&gt;</code> můžeš bezpečně měnit itemy i wallet peníze. Pohyby peněz pak zkontroluješ přes <code>/transactions</code>.</p></article>
+          <article class="card third"><h3>9. Sleduj wealth</h3><p><code>/wealth</code> spočítá wallet, Bank, Shards/Keys, podporovaný Vault a carried inventory a ukáže lifetime economy statistiky.</p></article>
+          <article class="card third"><h3>10. Postav endgame gear</h3><p>V <code>/gearforge</code> appraise Quality, reroll Reforge, socketuj Gems a nepotřebný gear rozebírej přes Salvage.</p></article>
+          <article class="card third"><h3>11. Chraň wallet</h3><p>Před bossem nebo riskantní výpravou dej <code>/deathrisk</code>. Bank money je death-safe a přes <code>/insurance</code> můžeš snížit několik dalších death fees.</p></article>
+          <article class="card third"><h3>12. Reaguj na World Events</h3><p>Když začne fyzický event, dej <code>/event</code>. Signál ukáže přibližný směr, vzdálenost a oblast X/Z; Supply Drop, Meteor i Elite Hunt jsou first-claim obsah.</p></article>
+        </div>
+      </section>
+
+      <section id="v30" class="searchable">
+        <div class="section-title"><div><h2>v3.0 — Hideout 2.0 & Abyssal Vault</h2><p>Hideout už není jen intel panel. Stává se z něj endgame Command Center a vstup do prvního dungeon systému.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>🏠 Command Core</h3><p>V <code>/hideout</code> můžeš postupně postavit tři ranky Command Core.</p><ul><li><b>Core I — Operations Wing:</b> $2.5M + 25 Shards</li><li><b>Core II — Rift Terminal:</b> $12M + 100 Shards</li><li><b>Core III — War Room:</b> $30M + 200 Shards + 1 dungeon clear</li></ul><p>Core I přidá shortcuty na Bank, Vault, Gear Forge, Boss Forge a Trophy Room. Core II otevírá Rift Terminal. Core III zlevní dungeon entry a přidá bonus reward roll.</p></article>
+          <article class="card"><h3>◆ Abyssal Vault</h3><p>Čtyřfázový osobní endgame dungeon přes <code>/dungeon</code>. Potřebuješ Core II a zároveň Level 30 nebo alespoň Prestige I.</p><ul><li>12 minut hard timer</li><li>20 sekund mimo arénu = fail</li><li>death / timeout / forfeit = bez refundu</li><li>final boss: <b>Abyssal Keeper • 700 HP</b></li></ul></article>
+          <article class="card"><h3>💰 Entry</h3><p><b>Core II:</b> $2.5M + 30 Shards + 1 Mythic Key.</p><p><b>Core III:</b> $2.0M + 24 Shards + 1 Mythic Key.</p><p>Rift lze otevřít jen do 24 bloků od registrovaného Hideoutu, mimo combat a bez aktivního boss huntu / Hideout raidu.</p></article>
+          <article class="card"><h3>🏆 Clear reward</h3><ul><li><b>$5M–$7M</b></li><li><b>70 Shards + 2 Mythic Keys</b></li><li>+5,000 Economy XP</li><li>Gear Forge materials</li><li>45% high-tier Socket Gem roll</li><li><b>Abyssal Core</b> MYTHIC trophy, value $5M</li></ul><p>War Room navíc dává +10 Shards a jeden extra bonus roll.</p></article>
+          <article class="card full"><h3>⚔ Čtyři stages</h3><div class="table-wrap"><table><thead><tr><th>Stage</th><th>Encounter</th></tr></thead><tbody><tr><td>I</td><td>4× Riftbound Raider + 4× Abyssal Marksman</td></tr><tr><td>II</td><td>4× Voidflame + 4× Rift Venom</td></tr><tr><td>III</td><td>Vault Breaker Ravager + 6× Abyssal Guard</td></tr><tr><td>IV</td><td>Abyssal Keeper; reinforcements v 60% a 30% HP</td></tr></tbody></table></div><p>Boss Slayer a Bossborn poznají Keepera jako boss target.</p></article>
+          <article class="card"><h3>✨ Riftwalker</h3><p>1 clear → <b>+50 Shards + 1 Mythic Key</b> a tag <b>[RIFTWALKER]</b>.</p></article>
+          <article class="card"><h3>👑 Dungeon Master</h3><p>10 clearů → <b>+150 Shards + 3 Mythic Keys</b> a tag <b>[DUNGEON_MASTER]</b>.</p></article>
+        </div>
+      </section>
+
+      <section id="v29" class="searchable">
+        <div class="section-title"><div><h2>v2.9 — World Events 2.0</h2><p>Event už nemusí být jen multiplier v chatu. Tři nové eventy vytvářejí skutečný cíl ve světě a Merchant Caravan mění premium Auction House.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>📦 Supply Drop</h3><p>V Overworldu přistane označený barrel. <code>/event</code> ukáže přibližný signál. První hráč, který ho otevře, získá obsah + zhruba <b>$150k–$250k</b>, Shards, XP a Keys.</p></article>
+          <article class="card third"><h3>☄ Meteor Crash</h3><p>Vznikne malý impact crater s mineable resource bloky a event cache. Claim dává zhruba <b>$300k–$500k</b>, 18–28 Shards, Legendary Key a rare Gem/Mythic chances.</p></article>
+          <article class="card third"><h3>⚔ Elite Hunt</h3><p>Ve světě se objeví <b>Event Marauder</b> s 300 HP. Kill bounty je <b>$650k + 28 Shards + Legendary Key</b> plus Forge materials a rare bonusy. Boss Slayer na něj používá boss-class damage.</p></article>
+          <article class="card third"><h3>🛒 Merchant Caravan</h3><p>Nový AH event výrazně zvyšuje premium NPC stock, okamžitě přidá několik premium listingů a nové NPC nabídky mají caravan pricing. Anti-arbitrage floor zůstává aktivní.</p></article>
+          <article class="card third"><h3>📡 /event signal</h3><p>U fyzického eventu dostaneš přibližnou vzdálenost, světový směr a X/Z zaokrouhlené po 50 blocích. Signál není exact teleport — oblast musíš opravdu prohledat.</p></article>
+          <article class="card third"><h3>🏆 Event Runner</h3><p>Collections sledují Supply Drops, Meteory a Elite Hunts. Za <b>10 physical eventů</b> dostaneš 30 Shards, Mythic Key a nový tag <b>[EVENT_HUNTER]</b>.</p></article>
+        </div>
+        <div class="callout info" style="margin-top:14px"><b>LAN:</b> physical World Events jsou globální. Všichni hráči hledají stejný target a completion reward získá ten, kdo cache otevře / elite zabije jako první.</div>
+      </section>
+
+      <section id="v28" class="searchable">
+        <div class="section-title"><div><h2>v2.8 — Risk & Insurance Update</h2><p>Smrt už není zdarma: velká wallet znamená skutečný risk, ale Bank a Life Insurance ti dávají možnost se připravit.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>☠ Wallet death penalty</h3><p>Smrt odebere <b>8 % walletu</b>, maximálně <b>$5M</b>. Wallet pod <b>$25K</b> je v grace zóně a nic neztratíš.</p></article>
+          <article class="card third"><h3>🏦 Bank je death-safe</h3><p>Solo Bank savings se do death fee vůbec nepočítají. Před riskantním fightem tak dává smysl část cash uložit do <code>/bank</code>.</p></article>
+          <article class="card third"><h3>❤ Life Insurance</h3><p><code>/insurance</code> otevře GUI se 3 persistentními policy. Každá snižuje několik budoucích death fees a přežije restart.</p></article>
+          <article class="card third"><h3>📉 /deathrisk</h3><p>Ukáže base death fee, aktivní policy, kolik by pojištění zachránilo a kolik bys při smrti skutečně ztratil.</p></article>
+          <article class="card third"><h3>🧾 Transparentní sink</h3><p>Death fees i insurance premium se zapisují do <code>/transactions</code> a počítají do lifetime spent.</p></article>
+          <article class="card third"><h3>📊 Lifetime risk stats</h3><p><code>/wealth</code> a <code>/profile</code> sledují deaths, celkové death fees, insurance savings a počet koupených policies.</p></article>
+        </div>
+      </section>
+
+      <section id="risk" class="searchable">
+        <div class="section-title"><div><h2>Death Risk & Life Insurance</h2><p>Risk/reward vrstva pro bossy, exploration, raids i obyčejné cestování s velkým walletem.</p></div></div>
+        <div class="callout warn"><b>Death fee:</b> 8 % aktuálního walletu, cap $5,000,000. Pod $25,000 je fee $0. <b>Bank money se nikdy nestrhává.</b></div>
+        <div class="grid" style="margin-top:14px">
+          <article class="card"><h3>❤ Insurance plans</h3><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Cena</th><th>Protection</th><th>Charges</th></tr></thead><tbody>
+            <tr><td>Basic Cover</td><td>$300k</td><td>35 %</td><td>3 deaths</td></tr>
+            <tr><td>Premium Cover</td><td>$1.25M</td><td>60 %</td><td>5 deaths</td></tr>
+            <tr><td>Elite Cover</td><td>$3.5M</td><td>80 %</td><td>8 deaths</td></tr>
+          </tbody></table></div></article>
+          <article class="card"><h3>Jak policy funguje</h3><ul><li>Policy zůstává aktivní i po restartu světa.</li><li>Charge se spotřebuje jen při smrti, která by opravdu měla nenulový wallet fee.</li><li>Dokud máš aktivní policy, novou koupit nejde.</li><li>Pojištění jen <b>snižuje ztrátu</b>; nikdy nevytváří money.</li></ul></article>
+          <article class="card"><h3>Praktický příklad</h3><p>Máš $10M wallet → base fee je $800k. Premium Cover ušetří 60 % = $480k a skutečná ztráta bude $320k. Bank balance zůstane beze změny.</p></article>
+          <article class="card"><h3>Kde to otevřít</h3><p>Použij <code>/insurance</code>, nebo otevři <code>/bank</code> a klikni na Life Insurance. Před fightem si zkontroluj <code>/deathrisk</code>.</p></article>
+        </div>
+      </section>
+
+      <section id="v27" class="searchable">
+        <div class="section-title"><div><h2>v2.7 — Gear Progression Update</h2><p>Gear už není jen vanilla item s enchanty: může mít vlastní Quality, Reforge, sockets a skutečnou obchodní hodnotu.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>◆ Gear Forge</h3><p><code>/gearforge</code> je nové centrum pro Appraise, Reforge, Socket Gems, Salvage a skládání Gemů.</p></article>
+          <article class="card third"><h3>★ Permanent Quality</h3><p>POOR → NORMAL → FINE → SUPERIOR → PERFECT. Quality je po appraise permanentní a určuje value, počet socketů a u melee gearu i malý damage bonus.</p></article>
+          <article class="card third"><h3>⚒ Reforges</h3><p>Weighted roll podle typu gearu. Od Sharp / Swift až po LEGENDARY Bloodthirsty, Fortunate a MYTHIC Bossborn.</p></article>
+          <article class="card third"><h3>◇ Socket Gems</h3><p>Ruby, Sapphire, Merchant Emerald, Topaz, Boss Amethyst a ultra-rare Void Gem dávají specializované bonusy.</p></article>
+          <article class="card third"><h3>♻ Salvage</h3><p>Nepotřebný gear můžeš rozebrat na Reforge Dust, Gem Fragments, Shards, vzácný full Gem a u Boss Gearu Boss Essence.</p></article>
+          <article class="card third"><h3>🛒 Upgraded AH gear</h3><p>Premium NPC listing může být už appraised, reforged a socketed. Kupuješ přesně ten stack, který vidíš v GUI. Gear Forge materiály/Gemy můžeš nabídnout LAN hráčům, ale autonomní NPC buyers je nekupují — Salvage tak netiskne cash.</p></article>
+        </div>
+      </section>
+
+      <section id="gearprogress" class="searchable">
+        <div class="section-title"><div><h2>Gear Forge, Quality, Reforges & Gems</h2><p>Endgame money + Shard + loot sink, který propojuje Bossy, Crates, AH a starý gear.</p></div></div>
+        <div class="callout info"><b>Jak začít:</b> dej damageable gear do hlavní ruky → <code>/gearforge</code> → Appraise. Socket Gem musí být při socketování v offhandu. Quality je permanentní; Reforge můžeš rerollovat.</div>
+        <div class="grid" style="margin-top:14px">
+          <article class="card"><h3>★ Quality</h3><div class="table-wrap"><table><thead><tr><th>Quality</th><th>Value</th><th>Sockety</th><th>Melee bonus</th></tr></thead><tbody>
+            <tr><td>POOR</td><td>0.85×</td><td>0</td><td>—</td></tr><tr><td>NORMAL</td><td>1.00×</td><td>1</td><td>—</td></tr><tr><td>FINE</td><td>1.08×</td><td>1</td><td>+0.5</td></tr><tr><td>SUPERIOR</td><td>1.20×</td><td>2</td><td>+1.0</td></tr><tr><td>PERFECT</td><td>1.40×</td><td>3</td><td>+2.0</td></tr>
+          </tbody></table></div><p>Boss Forge gear rolluje minimálně SUPERIOR a dostává +1 socket do maxima 3.</p></article>
+          <article class="card"><h3>⚒ Reforge cost</h3><p>Appraised item můžeš rerollovat za money + Shards + <b>1 Reforge Dust</b>. Genuine Boss Forge gear navíc spotřebuje <b>1 Boss Essence</b>.</p><p>Reroll nikdy nesmaže Quality ani socketed Gems.</p></article>
+          <article class="card full"><h3>Reforge pool</h3><div class="table-wrap"><table><thead><tr><th>Reforge</th><th>Tier</th><th>Gear</th><th>Efekt</th></tr></thead><tbody>
+            <tr><td>Sharp</td><td><span class="pill rare">RARE</span></td><td>Melee</td><td>+1.5 damage</td></tr>
+            <tr><td>Brutal</td><td><span class="pill mythic">EPIC</span></td><td>Melee</td><td>+3 damage</td></tr>
+            <tr><td>Bloodthirsty</td><td><span class="pill legendary">LEGENDARY</span></td><td>Melee</td><td>+1 damage; hostile kill healne 1 heart</td></tr>
+            <tr><td>Bossborn</td><td><span class="pill mythic">MYTHIC</span></td><td>Melee</td><td>+2 normal / +8 boss bonus damage</td></tr>
+            <tr><td>Swift</td><td><span class="pill rare">RARE</span></td><td>Tool</td><td>Haste I while held</td></tr>
+            <tr><td>Prospector</td><td><span class="pill mythic">EPIC</span></td><td>Tool</td><td>extra Shard chance z valuable ores</td></tr>
+            <tr><td>Fortunate</td><td><span class="pill legendary">LEGENDARY</span></td><td>Tool</td><td>silnější extra Shard chance</td></tr>
+            <tr><td>Fortified</td><td><span class="pill mythic">EPIC</span></td><td>Armor</td><td>2 equipped pieces → Resistance I</td></tr>
+            <tr><td>Stalwart</td><td><span class="pill legendary">LEGENDARY</span></td><td>Armor</td><td>1 equipped piece → Health Boost I</td></tr>
+            <tr><td>Mogul</td><td><span class="pill mythic">EPIC</span></td><td>Any</td><td>+5% system-sell payout while active</td></tr>
+          </tbody></table></div></article>
+          <article class="card full"><h3>◇ Socket Gems</h3><div class="table-wrap"><table><thead><tr><th>Gem</th><th>Tier</th><th>Efekt</th><th>Fair value</th></tr></thead><tbody>
+            <tr><td>Ruby</td><td><span class="pill rare">RARE</span></td><td>+0.75 melee damage</td><td>$500k</td></tr>
+            <tr><td>Sapphire</td><td><span class="pill mythic">EPIC</span></td><td>3 equipped sockets → Resistance I</td><td>$650k</td></tr>
+            <tr><td>Merchant Emerald</td><td><span class="pill mythic">EPIC</span></td><td>+3% system-sell while active</td><td>$700k</td></tr>
+            <tr><td>Topaz</td><td><span class="pill mythic">EPIC</span></td><td>Haste I v held toolu</td><td>$650k</td></tr>
+            <tr><td>Boss Amethyst</td><td><span class="pill legendary">LEGENDARY</span></td><td>+2 melee boss damage</td><td>$1M</td></tr>
+            <tr><td>Void Gem</td><td><span class="pill mythic">MYTHIC</span></td><td>+1 melee, +2 boss, +2% sell</td><td>$3M</td></tr>
+          </tbody></table></div><p>8× Gem Fragment + $100k = 1 random Gem. Combined aktivní Gear Forge sell bonus je capped na +30%.</p></article>
+          <article class="card"><h3>🧱 Gear Materials</h3><ul><li><b>Reforge Dust</b> — každý reforge</li><li><b>Gem Fragment</b> — 8 kusů na random Gem</li><li><b>Boss Essence</b> — Boss Forge rerolls</li></ul><p>Bossové, high-tier Crates a Salvage krmí celý systém.</p></article>
+          <article class="card"><h3>♻ Salvage safety</h3><p>Salvage item zničí, proto vyžaduje <b>druhý klik do 5 sekund</b>. Reward roste s item value, Quality, Reforge a sockety. Untouched normal gear musí mít aspoň <b>$20k pre-upgrade fair value</b>; tím nejde farmit materiály z wooden/iron toolů. Boss Gear vždy vrací Boss Essence.</p></article>
+          <article class="card full"><h3>💰 Item value & persistence</h3><p><code>/price</code>, Estimated Value tooltip, Net Worth a AH fair value počítají Quality + Reforge + Gems. Upgrade data jsou na samotném ItemStacku, takže zůstávají při přesunu přes inventory, Vault, secure trade i Auction House a přežijí restart.</p></article>
+        </div>
+      </section>
+
+      <section id="v26" class="searchable">
+        <div class="section-title"><div><h2>v2.6 — Endgame Gear & Economy Polish</h2><p>Update zaměřený na smysluplnější endgame, lepší AH a pohodlnější multiplayer/LAN progres.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>⚒ Boss Forge 2.0</h3><p>Forge má nově <b>6 výstupů</b>: kompletní 4-piece armor, Worldbreaker 3×3×1 pickaxe a Boss Slayer sword.</p></article>
+          <article class="card third"><h3>💰 /baltop</h3><p>Top 10 wallet balances s vlastním rankem. Pro celkový majetek dál používej <code>/wealth</code>.</p></article>
+          <article class="card third"><h3>🏷 Opravené tagy</h3><p>Economy tag se vybavuje přes <code>/tags equip &lt;name&gt;</code> nebo <code>/ecotag &lt;name&gt;</code>. Vanilla <code>/tag</code> už se s modem nehádá.</p></article>
+          <article class="card third"><h3>🏹 Hideout teleport</h3><p><code>/hideout tp</code> má 10s channel. Pohyb nebo combat teleport okamžitě zruší.</p></article>
+          <article class="card third"><h3>🛒 Lepší AH</h3><p>NPC Auction House udržuje premium nabídky, takže vedle resource junku můžeš narazit na skutečný endgame value.</p></article>
+          <article class="card third"><h3>🏷 Item Value</h3><p>Pod podporovanými itemy je nový <b>Estimated Value</b> tooltip podle fair value, durability a component premium.</p></article>
         </div>
       </section>
 
       <section id="commands">
         <div class="section-title"><div><h2>Commandy</h2><p>Klikni na Copy nebo command označ a zkopíruj.</p></div></div>
         <div class="commands" id="commandGrid">
-          <div class="cmd searchable"><div class="cmd-main"><code>/bal</code><p>Aktuální balance. Alias: /balance</p></div><button class="copy" data-copy="/bal">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/bal</code><p>Aktuální wallet balance. Alias: /balance</p></div><button class="copy" data-copy="/bal">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/baltop</code><p>Top 10 hráčů podle wallet balance + tvoje vlastní pořadí. Bank a Net Worth se do žebříčku nemíchají.</p></div><button class="copy" data-copy="/baltop">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/pay &lt;player&gt; &lt;amount&gt;</code><p>Bezpečný převod wallet peněz online hráči na LANu. Nelze poslat víc, než skutečně máš.</p></div><button class="copy" data-copy="/pay ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/trade &lt;player&gt;</code><p>Otevře bezpečný item + money trade GUI s druhým online hráčem.</p></div><button class="copy" data-copy="/trade ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/trade money &lt;amount&gt;</code><p>Nastaví přesnou wallet částku do aktivního tradu.</p></div><button class="copy" data-copy="/trade money ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/trade confirm</code><p>Potvrdí aktivní trade i bez kliknutí v GUI.</p></div><button class="copy" data-copy="/trade confirm">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/trade cancel</code><p>Zruší trade a bezpečně vrátí escrowed itemy.</p></div><button class="copy" data-copy="/trade cancel">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/transactions</code><p>Ukáže nejnovější economy transakce; ve save se drží posledních 50.</p></div><button class="copy" data-copy="/transactions">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/wealth</code><p>Kompletní Net Worth breakdown + lifetime economy a activity statistiky.</p></div><button class="copy" data-copy="/wealth">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/networth</code><p>Alias pro <code>/wealth</code>.</p></div><button class="copy" data-copy="/networth">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/stats</code><p>Alias pro <code>/wealth</code>.</p></div><button class="copy" data-copy="/stats">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/sell</code><p>Prodá stack v hlavní ruce systému.</p></div><button class="copy" data-copy="/sell">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/sell all</code><p>Prodá všechny podporované suroviny v inventáři.</p></div><button class="copy" data-copy="/sell all">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/prices</code><p>Aktuální systémové výkupní ceny.</p></div><button class="copy" data-copy="/prices">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/sell all</code><p>Bezpečný bulk sell pouze pro Mining / Farming / Mob Drop / Wood resource itemy. Gear a rare loot nechá být.</p></div><button class="copy" data-copy="/sell all">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/price</code><p>Detail drženého itemu: category, base/current sell, market %, AH estimate, durability a component premium.</p></div><button class="copy" data-copy="/price">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/prices [page]</code><p>Stránkovaný kompletní vanilla 1.21.1 economy catalog.</p></div><button class="copy" data-copy="/prices">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/prices search &lt;text&gt;</code><p>Vyhledá item v price catalogu.</p></div><button class="copy" data-copy="/prices search ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/prices category &lt;category&gt;</code><p>Filtr: MINING, FARMING, MOB_DROP, WOOD, BUILDING, REDSTONE, EQUIPMENT, UTILITY, RARE_LOOT, MISC.</p></div><button class="copy" data-copy="/prices category ">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/ah</code><p>Otevře autonomní NPC Auction House.</p></div><button class="copy" data-copy="/ah">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/ah sell &lt;price&gt;</code><p>Vystaví držený stack za tvoji cenu.</p></div><button class="copy" data-copy="/ah sell ">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/ah buy &lt;id&gt;</code><p>Koupí aukci podle ID.</p></div><button class="copy" data-copy="/ah buy ">Copy</button></div>
@@ -96,29 +226,52 @@
           <div class="cmd searchable"><div class="cmd-main"><code>/crates</code><p>Rare / Legendary / Mythic crates. Alias: /crate</p></div><button class="copy" data-copy="/crates">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/keys</code><p>Počet Rare / Legendary / Mythic Keys.</p></div><button class="copy" data-copy="/keys">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/bounties</code><p>Daily + Weekly bounty board. Alias: /bounty</p></div><button class="copy" data-copy="/bounties">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/profile</code><p>Profil: level, XP, tag, finance a progression.</p></div><button class="copy" data-copy="/profile">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/tags</code><p>Seznam tagů a unlocků.</p></div><button class="copy" data-copy="/tags">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/tag &lt;name&gt;</code><p>Nasadí odemčený tag.</p></div><button class="copy" data-copy="/tag ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/profile</code><p>Detailní profil: progression, Estimated Net Worth, lifetime economy/activity, Base, Bank, PvE a exploration.</p></div><button class="copy" data-copy="/profile">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/tags</code><p>Seznam economy tagů, unlocků a aktuálně vybaveného tagu.</p></div><button class="copy" data-copy="/tags">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/tags equip &lt;name&gt;</code><p>Nasadí odemčený Solo Economy tag a synchronizuje HUD. Vanilla <code>/tag</code> zůstává Minecraft command.</p></div><button class="copy" data-copy="/tags equip ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/ecotag &lt;name&gt;</code><p>Krátký alias pro nasazení economy tagu.</p></div><button class="copy" data-copy="/ecotag ">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/hud [on|off]</code><p>Zapne / vypne economy sidebar.</p></div><button class="copy" data-copy="/hud">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/skills</code><p>Mining / Trading / Hunting skill tree. Alias: /skilltree</p></div><button class="copy" data-copy="/skills">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/prestige</code><p>Prestige info; <code>/prestige confirm</code> od lvl 50.</p></div><button class="copy" data-copy="/prestige">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/collections</code><p>Lifetime stats + achievements. Alias: /collection /achievements</p></div><button class="copy" data-copy="/collections">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/relics</code><p>Aktivní relic bonusy.</p></div><button class="copy" data-copy="/relics">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/relics</code><p>Aktivní relic, endgame a vybavené Boss Gear bonusy.</p></div><button class="copy" data-copy="/relics">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/base</code><p>Permanentní Base Upgrades. Alias: /upgrades</p></div><button class="copy" data-copy="/base">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/bank</code><p>Bankovní GUI a úročení.</p></div><button class="copy" data-copy="/bank">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/bank deposit &lt;amount|all&gt;</code><p>Vloží peníze do Banky.</p></div><button class="copy" data-copy="/bank deposit ">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/bank withdraw &lt;amount|all&gt;</code><p>Vybere peníze z Banky.</p></div><button class="copy" data-copy="/bank withdraw ">Copy</button></div>
-          <div class="cmd searchable"><div class="cmd-main"><code>/scanner</code><p>Nejlepší aktuální tržní příležitosti. Alias: /marketscanner</p></div><button class="copy" data-copy="/scanner">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/insurance</code><p>Otevře Life Insurance GUI s Basic, Premium a Elite policy.</p></div><button class="copy" data-copy="/insurance">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/insurance buy &lt;basic|premium|elite&gt;</code><p>Koupí policy přímo commandem, pokud nemáš aktivní charges.</p></div><button class="copy" data-copy="/insurance buy ">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/deathrisk</code><p>Preview dalšího wallet death fee, insurance saving a finální ztráty.</p></div><button class="copy" data-copy="/deathrisk">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/scanner</code><p>Market Scanner 2.0: AH deals; rank 2 HOT resource markets; rank 3 COLD markets + Buy Orders. Alias: /marketscanner</p></div><button class="copy" data-copy="/scanner">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/vault</code><p>Expandable Ender Vault. Alias: /ec /enderchest</p></div><button class="copy" data-copy="/vault">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/vault upgrade</code><p>Koupí další +9 slotů Ender Vaultu.</p></div><button class="copy" data-copy="/vault upgrade">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/vanillaec</code><p>Otevře původní vanilla Ender Chest.</p></div><button class="copy" data-copy="/vanillaec">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/event</code><p>Aktivní World Event / timer. Alias: /events</p></div><button class="copy" data-copy="/event">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/rareloot</code><p>Drop pool ultra-rare itemů.</p></div><button class="copy" data-copy="/rareloot">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/explore</code><p>Scavenger Intel: lifetime stats + přibližný směr a vzdálenost aktuálního leadu. Alias: /scavenge</p></div><button class="copy" data-copy="/explore">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/explore search</code><p>Po přesunu do nové oblasti se pokusí najít nový abandoned site.</p></div><button class="copy" data-copy="/explore search">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/explore reveal</code><p>Za 2 Shards odhalí přesné XYZ aktuálního leadu; intact Lost Player coordinates jsou zdarma.</p></div><button class="copy" data-copy="/explore reveal">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/explore map</code><p>Ukáže držené Scavenger Map Fragments. Alias: /treasure</p></div><button class="copy" data-copy="/explore map">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/explore jackpot</code><p>Spotřebuje 3 Map Fragments a vytvoří long-range Jackpot Hideout lead.</p></div><button class="copy" data-copy="/explore jackpot">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/history</code><p>Lost Player Archive: logbooky, aktivní story trail a poslední dokončené příběhy. Alias: /stories /logbook</p></div><button class="copy" data-copy="/history">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/collector</code><p>Prodá World Drops za cash + Shards.</p></div><button class="copy" data-copy="/collector">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/blackmarket</code><p>Dealer během BLACK MARKET. Alias: /dealer</p></div><button class="copy" data-copy="/blackmarket">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/contracts</code><p>Timed Black Market Contracts. Alias: /contract</p></div><button class="copy" data-copy="/contracts">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/boss</code><p>Boss Hunt Board pro Warlorda, Executionera a Colossuse. Alias: /bosshunt</p></div><button class="copy" data-copy="/boss">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/boss start &lt;warlord|executioner|colossus&gt;</code><p>Spustí vybraný hunt a spotřebuje odpovídající permit. Samotné /boss start stále spouští Warlorda.</p></div><button class="copy" data-copy="/boss start warlord">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/boss status</code><p>Počty všech permitů + aktivní boss, HP, phase a timer.</p></div><button class="copy" data-copy="/boss status">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/bossforge</code><p>Boss Forge 2.0: 4-piece MYTHIC armor + Worldbreaker 3×3 pickaxe + Boss Slayer sword. Alias: /bossgear a /boss forge.</p></div><button class="copy" data-copy="/bossforge">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/gearforge</code><p>Gear Progression GUI: Appraise Quality, Reforge, Socket Gems, Salvage a Gem assembly.</p></div><button class="copy" data-copy="/gearforge">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/reforge</code><p>Alias pro Gear Forge GUI.</p></div><button class="copy" data-copy="/reforge">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/gems</code><p>Alias pro Gear Forge GUI; při socketování dej Gem do offhandu.</p></div><button class="copy" data-copy="/gems">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/salvage</code><p>Alias pro Gear Forge GUI; Salvage má double-confirm safety.</p></div><button class="copy" data-copy="/salvage">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/hideout</code><p>Hideout Intel GUI. Alias: /security</p></div><button class="copy" data-copy="/hideout">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/hideout set</code><p>Zaregistruje nebo přemístí hlavní Hideout.</p></div><button class="copy" data-copy="/hideout set">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/hideout tp</code><p>Spustí 10s teleport na Hideout. Nesmíš být v combatu ani se během countdownu pohnout.</p></div><button class="copy" data-copy="/hideout tp">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/dungeon</code><p>Otevře Abyssal Vault Rift Terminal. Alias: /abyssal</p></div><button class="copy" data-copy="/dungeon">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/dungeon enter</code><p>Zkusí otevřít Rift a zahájit run, pokud splňuješ všechny entry podmínky.</p></div><button class="copy" data-copy="/dungeon enter">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/dungeon status</code><p>Stage, timer, počet nepřátel a během finále Keeper HP.</p></div><button class="copy" data-copy="/dungeon status">Copy</button></div>
+          <div class="cmd searchable"><div class="cmd-main"><code>/dungeon leave</code><p>Forfeitne aktivní run bez refundu a vrátí tě do Hideoutu.</p></div><button class="copy" data-copy="/dungeon leave">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/threat</code><p>Threat, concealment a raid risk.</p></div><button class="copy" data-copy="/threat">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/raid</code><p>Stav aktivního raidu.</p></div><button class="copy" data-copy="/raid">Copy</button></div>
           <div class="cmd searchable"><div class="cmd-main"><code>/raid claim</code><p>Vrátí loot po úspěšné obraně.</p></div><button class="copy" data-copy="/raid claim">Copy</button></div>
@@ -130,26 +283,57 @@
         <div class="empty" id="empty">Nic jsem pro tento výraz nenašel.</div>
       </section>
 
-      <section id="economy" class="searchable">
-        <div class="section-title"><div><h2>Ekonomika</h2><p>Základní loop: farm → sell/order → investice → progression.</p></div></div>
+      <section id="trading" class="searchable">
+        <div class="section-title"><div><h2>Secure Player Trading & Transactions</h2><p>v2.3 přidává bezpečný LAN trade itemů i peněz a audit wallet pohybů.</p></div></div>
         <div class="grid">
-          <article class="card"><h3>Dynamic /sell market</h3><p>Podporované suroviny mají systémovou cenu. Pokud jednu věc masivně prodáváš, její cena klesá a postupně se vrací k normálu. Eventy, relicy, skills a Prestige mohou payout násobit.</p><div class="callout info">Cíl: jedna OP farma nemá navždy tisknout nejlepší peníze.</div></article>
-          <article class="card"><h3>Balance a Economy XP</h3><p>Peníze používáš na AH, Base Upgrades, Banku, Vault a Black Market. Economy XP získáváš hlavně za prodeje, Orders, AH a další ekonomickou aktivitu.</p></article>
+          <article class="card"><h3>🤝 /trade &lt;player&gt;</h3><p>Oběma hráčům se otevře 6-row GUI. Každý může nabídnout až <b>6 stacků</b> a libovolnou wallet částku do <b>$1T</b>.</p><p>Item přidáš kliknutím na stack ve svém inventáři pod GUI. Kliknutí na vlastní nabídnutý stack ho vrátí zpět.</p></article>
+          <article class="card"><h3>🔒 Server-side escrow</h3><p>Nabídnuté itemy se po dobu tradu odeberou z inventáře a drží je trade session. Druhá strana je může pouze vidět, ne vzít.</p><p>Zavření GUI, <code>/trade cancel</code> nebo disconnect trade zruší a nabídku vrátí.</p></article>
+          <article class="card"><h3>💰 Money offer</h3><p>GUI obsahuje tlačítka pro změnu částky: levý klik používá $10K/$100K kroky, pravý klik $1K/$1M kroky, plus Clear a MAX. Přesnou hodnotu můžeš nastavit i přes <code>/trade money &lt;amount&gt;</code>. Nabídka nikdy nemůže být vyšší než aktuální wallet.</p><p>Bank balance se do tradu nepoužívá — pouze wallet.</p></article>
+          <article class="card"><h3>✅ Double confirm + 3s countdown</h3><p>Trade se neprovede, dokud nepotvrdí oba hráči. Po druhém potvrzení běží <b>3sekundový safety countdown</b>.</p><p>Na konci se znovu ověří obě wallet balance. Dvousměrný převod peněz je atomický: buď proběhnou obě strany, nebo žádná.</p></article>
+          <article class="card full"><h3>🧾 /transactions</h3><p>Do <code>solo_economy.json</code> se ukládá posledních <b>50</b> záznamů pro každého hráče; command ukazuje 15 nejnovějších. K v2.3 záznamům (<b>/pay</b>, secure trades, system sells, Buy Orders, AH a Bank převody) přidává v2.4 také Bank interest, Base upgrades, Contracts, Black Market, Boss Forge a hlavní systémové rewardy. v2.8 navíc zapisuje <b>insurance premium</b> a každou skutečně zaplacenou <b>death penalty</b>.</p><div class="callout info"><b>Tip:</b> pokud nevíš, kam zmizely nebo odkud přišly peníze, <code>/transactions</code> je první místo ke kontrole.</div></article>
+        </div>
+      </section>
+
+      <section id="wealth" class="searchable">
+        <div class="section-title"><div><h2>Wealth, Net Worth & Lifetime Stats</h2><p>v2.4 dává ekonomice dlouhodobý přehled: kolik skutečně vlastníš, co jsi vydělal a jak moc obchoduješ.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>💰 /wealth</h3><p><code>/wealth</code> (aliasy <code>/networth</code> a <code>/stats</code>) ukáže <b>Estimated Net Worth</b>, Wallet / Bank, hodnotu Shards + Keys, Ender Vault assets, carried inventory, tracked peak, Base investment a lifetime statistiky.</p><p><b>Estimated Net Worth</b> = tracked worth + podporované itemy, které právě neseš.</p></article>
+          <article class="card"><h3>📊 Tracked Net Worth</h3><p>Wealth achievementy používají stabilnější hodnotu: <b>Wallet + Bank + Shards/Keys + podporovaný obsah Ender Vaultu</b>. Carried inventory se do milestone hodnoty nepočítá, takže achievement nejde náhodně trefit jen přenesením půjčených itemů v inventáři.</p><p>Ukládá se i <b>historical peak</b>; pozdější utrácení achievement ani tag nevezme.</p></article>
+          <article class="card"><h3>◆ Shards & Keys accounting</h3><ul><li>1 Shard = <b>$25,000</b></li><li>Rare Key = <b>$150,000</b></li><li>Legendary Key = <b>$500,000</b></li><li>Mythic Key = <b>$1,500,000</b></li></ul><p>Tyto částky slouží jen pro Net Worth report; nemění shop ceny ani skutečné balance.</p></article>
+          <article class="card"><h3>📦 Jak se oceňují itemy v2.5+</h3><ul><li>Normální vanilla 1.21.1 itemy → jednotný runtime registry catalog.</li><li>Current market + durability ovlivňují hodnotu.</li><li>Potions a enchantments dostávají bounded component premium.</li><li>Relics / boss gear / rare custom rewards → vlastní chráněná interní valuation.</li><li>Technical/creative-only registry itemy → z normální economy vynechané.</li></ul></article>
+          <article class="card full"><h3>🏆 Wealth milestones</h3><ul><li><b>Millionaire:</b> peak tracked net worth $1M → +10 Shards + <b>[MILLIONAIRE]</b></li><li><b>Market Magnate:</b> $10M → +25 Shards + Legendary Key + <b>[MAGNATE]</b></li><li><b>Economy Titan:</b> $100M → +50 Shards + Mythic Key + <b>[TITAN]</b></li></ul><p>Achievementy jsou součástí <code>/collections</code>. Starý save se při prvním otevření <code>/wealth</code>, <code>/profile</code>, <code>/collections</code> nebo <code>/tags</code> dopočítá z aktuálně uloženého majetku.</p></article>
+          <article class="card"><h3>🧾 Lifetime economy</h3><p>v2.4 ukládá lifetime <b>earned / spent</b>, /pay sent/received, AH sales/purchases, Bank interest a secure trade money volume + přesunuté stacky.</p><p>v2.8 přidává deaths, death fees, insurance savings a policies bought. Death fee i policy premium se počítají jako skutečný expense.</p><p>Interní přesuny Bank deposit/withdraw ani trade exchange se do earned/spent nepočítají, aby se statistiky uměle nenafukovaly.</p></article>
+          <article class="card"><h3>⏱ Activity & /profile</h3><p>Sleduje se i online playtime. <code>/profile</code> ukazuje Estimated Net Worth, earned/spent, trade/AH activity, playtime, PvE/exploration souhrn a nově i projected death risk + aktivní insurance policy.</p><div class="callout info"><b>Upgrade note:</b> u světa z v2.3 začnou nové lifetime money/activity counters od nuly, protože starší verze tato data neukládala. Samotný majetek a staré Collections zůstávají.</div></article>
+          <article class="card full"><h3>🏠 Base investment</h3><p><code>/wealth</code> zvlášť ukáže, kolik jsi celkem investoval do placených Base/Vault/Bank/Scanner/Security upgradů. Je to historická investice, <b>není započítaná do Net Worth</b>, aby nebyla stejná hodnota zároveň v aktivu i v utracených penězích.</p></article>
+        </div>
+      </section>
+
+      <section id="economy" class="searchable">
+        <div class="section-title"><div><h2>Full Economy & Market Rework</h2><p>Kompletní vanilla katalog z v2.5 doplněný o výraznější endgame hodnoty a item tooltip valuation.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>📚 Full vanilla catalog</h3><p>Mod při startu projde skutečný <b>Minecraft 1.21.1 item registry</b> a normálním vanilla itemům přiřadí category, system sell a AH fair value. Excel checklist sloužil jako coverage/reference, ale pozdější 1.21.x itemy se do 1.21.1 nenutí.</p><p>Command blocky, barrier, spawn eggy, spawner a další technical/creative-only položky jsou z normálního pricingu vynechané.</p></article>
+          <article class="card"><h3>⚖️ Endgame ceny dávají váhu progresu</h3><p>Common resource economy zůstává použitelná, ale v2.6 výrazně zvedá <b>AH fair value</b> vzácného gearu a endgame itemů, aby Elytra, Netherite a top enchanty nepůsobily jako levný junk.</p><p>Příklady: Diamond fair <b>$10,000</b>, Netherite Ingot fair <b>$75,000</b>, Elytra fair <b>$1,500,000</b>, Dragon Egg fair <b>$5,000,000</b>. System sell je záměrně nižší než obchodní/fair hodnota.</p></article>
+          <article class="card"><h3>📈 Market 2.0</h3><p>Opakovaný masivní prodej vytváří supply pressure; trh může spadnout přibližně k <b>55%</b> base. Jedna běžná stack už trh brutálně nesrazí.</p><p>Resource markets mohou dostat demand pulse a stát se <span class="green"><b>HOT</b></span> až přibližně na <b>165%</b>. Ceny se postupně vracejí k 100%.</p></article>
+          <article class="card"><h3>🧪 Component-aware value</h3><p>Potions a enchanted items/books nejsou oceňované jen jako prázdný base item. Typ potionu, long/strong varianta, enchant ID a level přidávají premium; v2.6 má celkový component multiplier cap <b>8×</b>.</p><p>Top enchanty jako Mending, Wind Burst, Swift Sneak, Soul Speed nebo Silk Touch dostávají vyšší premium. Poškozené damageable vybavení má nižší hodnotu podle durability.</p></article>
+          <article class="card"><h3>🛡 Bezpečný /sell all</h3><p><code>/sell all</code> automaticky bere jen bezpečné bulk resource category: <b>MINING, FARMING, MOB_DROP a WOOD</b>, a ještě pouze itemy označené jako bulk-sellable. Gear, rare loot a custom Solo Economy itemy zůstanou.</p></article>
+          <article class="card"><h3>💵 Dvě cenové kotvy</h3><p><b>System sell</b> = garantovaný výkup přes <code>/sell</code>. <b>AH fair</b> = vyšší reference pro Auction House / Scanner / analýzu. NPC aukce mají navíc resale floor, aby běžný nákup od NPC → okamžitý <code>/sell</code> nebyl money printer.</p></article>
+          <article class="card full"><h3>🔎 Price browser + tooltip</h3><p><code>/price</code> ukáže detail drženého stacku. <code>/prices [page]</code> listuje catalog, <code>/prices search diamond</code> vyhledává a <code>/prices category MINING</code> filtruje category. Navíc každý podporovaný item přímo v tooltipu ukazuje <b>Estimated Value</b>.</p><div class="callout info"><b>Tooltip vs /price:</b> tooltip používá stabilní fair value (včetně durability a enchant/potion premium), zatímco <code>/price</code> navíc ukáže live market pro system sell.</div></article>
+          <article class="card full"><h3>💡 Economy loop</h3><p>Farm / loot → zkontroluj <code>/price</code> a <code>/scanner</code> → rozhodni se mezi okamžitým <code>/sell</code>, HOT marketem, Buy Orderem nebo AH → investuj do Base, Vault, Bank, gearu a progression.</p><div class="callout info">Cíl v2.6: běžné farmení má zůstat použitelné, ale top loot a endgame gear mají mít skutečně vysokou obchodní hodnotu a AH má nabízet i věci, za kterými se vyplatí jít.</div></article>
         </div>
       </section>
 
       <section id="auction" class="searchable">
         <div class="section-title"><div><h2>Auction House & Buy Orders</h2><p>Fake server economy bez dalších hráčů.</p></div></div>
         <div class="grid">
-          <article class="card"><h3>NPC Auction House</h3><p>NPC boti automaticky generují aukce, ceny i expirace. Některé nabídky jsou levné, jiné overpriced. Můžeš nakupovat, listovat vlastní stacky a NPC kupci posuzují, zda je tvoje cena rozumná.</p></article>
-          <article class="card"><h3>NPC Buy Orders</h3><p>Orders vytvářejí dočasnou poptávku po konkrétních surovinách. NORMAL / HIGH / RUSH nabídky mohou platit výrazně více než běžný <code>/sell</code>.</p><p class="accent">Tip: před velkým grindem zkontroluj /orders a /scanner.</p></article>
+          <article class="card"><h3>NPC Auction House — premium stock</h3><p>NPC boti dál generují běžné aukce, ale v2.6 drží v nabídce také <b>minimálně několik premium listingů</b> z dražšího poolu. Starý junk-heavy AH se při startu postupně pročistí — nízkohodnotový NPC listing může ustoupit premium itemu.</p><p>Premium roll je navíc častější během Black Market eventu. Hráčské aukce se tímto čištěním nikdy nemažou.</p></article>
+          <article class="card"><h3>NPC Buy Orders</h3><p>Orders vytvářejí dočasnou poptávku jen po repeatable <b>order-eligible resources</b>, ne po náhodném gearu/dekoracích. NORMAL / HIGH / RUSH nabídky mohou platit výrazně více než běžný <code>/sell</code>.</p><p class="accent">Tip: před velkým grindem zkontroluj /orders a /scanner.</p></article>
         </div>
       </section>
 
       <section id="progression" class="searchable">
         <div class="section-title"><div><h2>Levely, Skills & Prestige</h2><p>Dlouhodobý progres mimo samotný balance.</p></div></div>
         <div class="grid">
-          <article class="card third"><h3>Level & Tags</h3><p>Každých 5 levelů dostaneš Skill Point. Tagy: <span class="aqua">ROOKIE</span>, MINER, TRADER, GRINDER, MOGUL, TYCOON, MYTHIC a speciální PRESTIGE / COLLECTOR.</p></article>
+          <article class="card third"><h3>Level & Tags</h3><p>Každých 5 levelů dostaneš Skill Point. Economy tag vybavíš přes <code>/tags equip</code> nebo <code>/ecotag</code>. Tagy: <span class="aqua">ROOKIE</span>, MINER, TRADER, GRINDER, MOGUL, TYCOON, MYTHIC a speciální PRESTIGE / COLLECTOR / SCAVENGER / CARTOGRAPHER / VAULTBREAKER / HISTORIAN / <b>MILLIONAIRE / MAGNATE / TITAN / EVENT_HUNTER</b>.</p></article>
           <article class="card third"><h3>Skill Tree</h3><p><b>Mining:</b> +3% mining sell/rank + rare chance.<br><b>Trading:</b> +3% Orders/rank + cashback.<br><b>Hunting:</b> rare mob chance + Shard chance.<br>Max rank každé větve: 5.</p></article>
           <article class="card third"><h3>Prestige</h3><p>Od lvl 50, max P10. Resetuje jen level + XP. Každý Prestige dává permanentně +5% payout, +5% Economy XP, +2 Skill Points, +50 Shards a +1 Mythic Key.</p></article>
         </div>
@@ -170,33 +354,110 @@
       </section>
 
       <section id="events" class="searchable">
-        <div class="section-title"><div><h2>World Events & Rare Loot</h2><p>Svět pravidelně mění to, co se zrovna vyplatí grindit.</p></div></div>
+        <div class="section-title"><div><h2>World Events 2.0 & Rare Loot</h2><p>Devět eventů: economy multipliers, premium AH window a skutečné first-claim cíle ve světě.</p></div></div>
         <div class="grid">
           <article class="card third"><h3>⛏ MINING BOOM</h3><p>+50% mining /sell a 4× Deepcore chance.</p></article>
           <article class="card third"><h3>📦 ORDER FRENZY</h3><p>+25% Buy Order payout a lepší Shard rewards.</p></article>
           <article class="card third"><h3>📈 MARKET BOOM</h3><p>+35% na všechny normální /sell prodeje.</p></article>
           <article class="card third"><h3>☠ HUNTING SEASON</h3><p>4× Hunter's Sigil chance + extra Shards za hostile mobs.</p></article>
-          <article class="card third"><h3>🕶 BLACK MARKET</h3><p>Levnější NPC AH, vzácnější nabídky, Dealer a Contracts.</p></article>
+          <article class="card third"><h3>🕶 BLACK MARKET</h3><p>Levnější NPC AH, vzácnější nabídky, Dealer, Contracts a Boss Hunts.</p></article>
+          <article class="card third"><h3>🛒 MERCHANT CARAVAN</h3><p>Boosted premium NPC AH stock + caravan prices na nově generované NPC listingy.</p></article>
+          <article class="card third"><h3>🪂 SUPPLY DROP</h3><p>Physical Overworld barrel. First claim bere loot + money/Shards/Keys.</p></article>
+          <article class="card third"><h3>☄ METEOR CRASH</h3><p>Physical impact crater + cache + mineable resource reward.</p></article>
+          <article class="card third"><h3>⚔ ELITE HUNT</h3><p>300 HP Event Marauder s $650k bounty a Gear Forge reward pool.</p></article>
           <article class="card third"><h3>⏱ Timing</h3><p>První event cca 5–9 min, potom obvykle 24–42 min mezi eventy. Trvání cca 10–16 min.</p></article>
+          <article class="card third"><h3>📡 Tracking</h3><p><code>/event</code> u physical eventu ukáže přibližný direction, distance a rounded X/Z. Target je vždy v Overworldu.</p></article>
+          <article class="card third"><h3>🏆 First claim</h3><p>V LAN světě je physical target společný. Po prvním úspěšném claim/kill event okamžitě končí.</p></article>
         </div>
         <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>World Drop</th><th>Základní šance</th><th>Collector</th></tr></thead><tbody>
           <tr><td>Deepcore Fragment <span class="pill mythic">MYTHIC</span></td><td>Diamond Ore 1/3000 • Ancient Debris 1/1000</td><td>$75,000 + 12 Shards</td></tr>
           <tr><td>Hunter's Sigil <span class="pill legendary">LEGENDARY</span></td><td>Hostile mob 1/2500</td><td>$60,000 + 10 Shards</td></tr>
           <tr><td>Dragon Soul <span class="pill mythic">MYTHIC</span></td><td>Ender Dragon 35%</td><td>$200,000 + 25 Shards</td></tr>
           <tr><td>Wither Heart <span class="pill mythic">MYTHIC</span></td><td>Wither 25%</td><td>$150,000 + 20 Shards</td></tr>
+          <tr><td>Warlord Insignia <span class="pill mythic">MYTHIC</span></td><td>Guaranteed z Black Market Warlorda</td><td>$450,000 + 18 Shards</td></tr>
+          <tr><td>Ashen Brand <span class="pill mythic">MYTHIC</span></td><td>Guaranteed z Ashen Executionera</td><td>$525,000 + 20 Shards</td></tr>
+          <tr><td>Colossus Core <span class="pill mythic">MYTHIC</span></td><td>Guaranteed z Deepcore Colossuse</td><td>$650,000 + 24 Shards</td></tr>
+          <tr><td>Lost Founder's Token <span class="pill legendary">LEGENDARY</span></td><td>12% uvnitř Abandoned Player Base</td><td>$350,000 + 16 Shards</td></tr>
+          <tr><td>Vaultmaster Seal <span class="pill mythic">MYTHIC</span></td><td>Guaranteed v hidden chamber Jackpot Hideoutu</td><td>$1,200,000 + 35 Shards</td></tr>
         </tbody></table></div>
+      </section>
+
+      <section id="exploration" class="searchable">
+        <div class="section-title"><div><h2>Exploration, Bunkers & Jackpot Hideouts</h2><p>Fyzické player-style ruiny, high-tier abandoned bases a treasure chain z Map Fragmentů.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>🧰 Hidden Loot Stash</h3><p>Nejběžnější lead. Částečně schovaný barrel, debris a základní resource loot.</p><ul><li>+2–4 Shards</li><li>+100 Economy XP</li><li>8% Map Fragment</li></ul></article>
+          <article class="card third"><h3>⛺ Abandoned Camp</h3><p>Rozbitý campfire/tent setup s work bloky a více kontejnery.</p><ul><li>+4–7 Shards</li><li>+225 Economy XP</li><li>20% Map Fragment</li></ul></article>
+          <article class="card third"><h3>🏚 Abandoned Player Base</h3><p>Ruined starter base s chest/barrel storage a Lost Founder's Token chance.</p><ul><li>+8–12 Shards</li><li>+450 Economy XP</li><li>45% Map Fragment</li></ul></article>
+          <article class="card"><h3>🛡 Raided Underground Bunker</h3><p>Vzácný buried bunker s deepslate shell, work area, decoy storage a lepší loot tabulkou.</p><ul><li>cca 8% normálních leadů</li><li>+12–18 Shards</li><li>+700 Economy XP</li><li><b>85% Map Fragment</b></li></ul></article>
+          <article class="card"><h3>💀 Raided Endgame Base</h3><p>Velmi vzácná late-game ruina s Obsidian/Blackstone prvky a extra stash za falešnou stěnou.</p><ul><li>cca 4% normálních leadů</li><li>+18–25 Shards</li><li>+1,000 Economy XP</li><li><b>100% Map Fragment</b></li></ul></article>
+          <article class="card full"><h3>🗺 Scavenger Map Fragments</h3><p>Fragmenty jsou <b>virtuální</b> a ukládají se do save — nezaberou slot a nemůžeš je omylem zahodit. Sleduj je přes <code>/explore map</code> nebo <code>/treasure</code>.</p><p>Jakmile držíš <b>3 fragmenty</b>, můžeš bez aktivního leadu použít <code>/explore jackpot</code>. Tři fragmenty se spotřebují a vznikne speciální lead přibližně <b>450–800 bloků</b> daleko.</p></article>
+          <article class="card full"><h3>🔐 Jackpot Hideout</h3><p>Jackpot se nikdy nerollne jako normální lead. Je to odměna za složenou mapu: velký buried vault, decoy storage a <b>sealed treasure chamber za falešnou stěnou</b>.</p><ul><li>+30–45 Shards</li><li>+2,000 Economy XP</li><li>Legendary Key guaranteed</li><li>35% Mythic Key chance</li><li>high-end loot včetně malé Elytra / Netherite chance</li></ul><div class="callout danger"><b>Nápověda:</b> hlavní místnost není celý vault. Hledej stěnu, která vypadá podezřele.</div></article>
+          <article class="card"><h3>🧿 Lost Founder's Token</h3><p><span class="pill legendary">LEGENDARY</span> 12% chance v klasickém Abandoned Player Base.</p><ul><li>Collector: <b>$350,000 + 16 Shards</b></li><li>AH fair value: cca <b>$500,000</b></li><li>Achievement: Lost Legacy</li></ul></article>
+          <article class="card"><h3>◆ Vaultmaster Seal</h3><p><span class="pill mythic">MYTHIC</span> Guaranteed trophy ukrytá ve skutečné treasure chamber každého Jackpot Hideoutu.</p><ul><li>Collector: <b>$1,200,000 + 35 Shards</b></li><li>AH fair value: cca <b>$1,800,000</b></li><li>Permanentně v Collections</li></ul></article>
+          <article class="card"><h3>🧭 Jak lead funguje</h3><p>Je aktivní maximálně <b>jeden neobjevený site</b>. <code>/explore</code> dá přibližnou vzdálenost a světovou stranu. Po discovery musíš od posledního site odcestovat zhruba <b>350 bloků</b>.</p><p>Normální site se generují zhruba 120–240 bloků od hráče; Jackpot je schválně výrazně dál.</p></article>
+          <article class="card"><h3>📍 Exact reveal</h3><p><code>/explore reveal</code> za <b>2 Shards</b> ukáže přesné XYZ libovolného aktuálního leadu, včetně Jackpotu.</p><p>Discovery se zapíše otevřením chest/barrelu uvnitř site. Fyzická ruina ve světě zůstává.</p></article>
+          <article class="card full"><h3>🏆 Exploration achievements</h3><ul><li><b>Scavenger:</b> 10 sites → +10 Shards + Rare Key + <b>[SCAVENGER]</b></li><li><b>Urban Explorer:</b> 3 base-class sites → +15 Shards + Legendary Key</li><li><b>Lost Legacy:</b> Lost Founder's Token → +20 Shards + Legendary Key</li><li><b>Cartographer:</b> recover 3 Map Fragments → +15 Shards + Legendary Key + <b>[CARTOGRAPHER]</b></li><li><b>Vaultbreaker:</b> discover Jackpot Hideout → +40 Shards + Mythic Key + <b>[VAULTBREAKER]</b></li></ul></article>
+          <article class="card full"><h3>📖 v2.1 Lost Player consequences</h3><p>Lost Player finale už není vždy bezpečný loot spot. v2.1 přidává <b>QUIET / RAIDED / AMBUSH / ECHO</b> následky a nejvzácnější ECHO varianta může otevřít třetí <b>Ghosttrail Vault</b>. Podrobnosti jsou v sekci <a href="#stories">Lost Player Stories</a>.</p></article>
+        </div>
+      </section>
+
+      <section id="stories" class="searchable">
+        <div class="section-title"><div><h2>Lost Player Stories & Logbooks</h2><p>v2.1 rozšiřuje Lost Player logbooky o následky finale, scavenger ambushe a ultra-rare třetí Ghosttrail stopu.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>📕 Recovered Logbook</h3><p>Některý chest/barrel v newly generated exploration site může obsahovat fyzickou knihu <b>Recovered Logbook • &lt;player&gt;</b>.</p><p>Obsahuje jméno bývalého hráče, název příběhu, co se base stalo a clue k místu, kam přesunul důležitý loot.</p></article>
+          <article class="card"><h3>🎲 Story chance podle site</h3><ul><li>Hidden Stash — <b>10%</b></li><li>Abandoned Camp — <b>25%</b></li><li>Player Base — <b>45%</b></li><li>Raided Bunker — <b>60%</b></li><li>Raided Endgame Base — <b>75%</b></li></ul><p>Staré exploration sites se zpětně nepřepisují; nové story trails používají v2.1 consequence systém.</p></article>
+          <article class="card third"><h3>🗃 Lost Player Cache</h3><p>Buried emergency stash. Malý footprint, často musíš kopat podle clue.</p></article>
+          <article class="card third"><h3>🏠 Lost Player Safehouse</h3><p>Rozpadlá fallback base se základním work area a jedním hlavním loot chestem.</p></article>
+          <article class="card third"><h3>🛡 Fallback Bunker</h3><p>Podzemní backup room se stair entrance. Nejvíc připomíná něčí skutečnou nouzovou base.</p></article>
+          <article class="card"><h3>🧭 Story trail</h3><p>Po nalezení logbooku se může automaticky vytvořit druhý lead přibližně <b>300–520 bloků</b> daleko. Pořád platí maximálně jeden aktivní lead a všechny spacing/Hideout ochrany.</p><p>Druhý site má stejného former ownera a dokončuje konkrétní story.</p></article>
+          <article class="card"><h3>📍 Intact coordinates</h3><p>Přibližně <b>30%</b> story logbooků má zachované souřadnice. V tom případě <code>/history</code> a <code>/explore</code> ukážou přesné XYZ zdarma.</p><p>Jinak dostaneš směr + přibližnou vzdálenost a stále můžeš použít <code>/explore reveal</code> za 2 Shards.</p></article>
+          <article class="card full"><h3>📚 Fake player histories</h3><p>Story pool obsahuje různé malé SMP příběhy: <b>The Last Shipment</b>, <b>The Broken Trade Route</b>, <b>The Evacuation</b>, <b>Emergency Shutdown</b>, <b>One Last End Run</b>, <b>No Sleep, No Respawn</b>, <b>Signal Below</b> a <b>Behind the Wrong Wall</b>.</p><p>Owner + celý příběh se uloží do <code>solo_economy.json</code>, takže restart světa nic nepřeroluje.</p></article>
+          <article class="card full"><h3>⚠ Story finale consequences</h3><p>Consequence se zvolí při vytvoření finale a uloží se do save.</p><ul><li><b>QUIET — 50%</b>: standardní finale, 10–16 Shards + 600 XP.</li><li><b>RAIDED — 25%</b>: storage už někdo probral; méně physical lootu, 7–11 Shards + 450 XP.</li><li><b>AMBUSH — 18%</b>: první otevření storage spustí 5–7 scavenger raiderů; 14–20 Shards + 800 XP a lepší Legendary Key chance.</li><li><b>ECHO — 7%</b>: finale obsahuje druhý cipher; 12–18 Shards + 700 XP a může otevřít třetí lokaci.</li></ul></article>
+          <article class="card"><h3>⚔ Scavenger Ambush</h3><p>AMBUSH se spustí pouze jednou při prvním otevření skutečné finale storage. Spawnují se named Pillageři a Vindicatori v okolí site.</p><p>Počet ambushů se zapisuje do <code>/history</code> a Collections.</p></article>
+          <article class="card"><h3>◆ Ghosttrail Vault</h3><p><span class="pill mythic">ULTRA-RARE</span> ECHO finale může odemknout třetí site přibližně <b>550–900 bloků</b> daleko.</p><ul><li>24–32 Shards</li><li>+1,200 Economy XP</li><li>Legendary Key guaranteed</li><li>25% Mythic Key</li></ul></article>
+          <article class="card full"><h3>🕳 Hidden Ghosttrail Archive</h3><p>Ghosttrail Vault je buried deepslate vault s více storage místnostmi. Jedna poslední archive room je schovaná <b>za falešnou stěnou</b> a obsahuje <b>Encrypted Last Record</b> stejného former ownera. Žádná čtvrtá stopa už neexistuje.</p><p>Přibližně 15% Ghosttrail leadů má exact coordinates; ostatní můžeš revealnout za 2 Shards.</p></article>
+          <article class="card"><h3>🏆 Archive achievements</h3><ul><li><b>Historian:</b> 5 logbooků → +20 Shards + Legendary Key + <b>[HISTORIAN]</b></li><li><b>Ghost Trail:</b> 3 completed stories → +30 Shards + Mythic Key</li></ul></article>
+          <article class="card full"><h3>⌨ /history</h3><p><code>/history</code> (alias <code>/stories</code>, <code>/logbook</code>) ukazuje lifetime Lost Player stats, aktivní story/Echo clue, consequence statistiky, případné recovered coordinates a posledních pět logbooků. Symbol ◇ znamená dokončené story finale s ještě otevřenou Echo stopou; ✦ znamená dokončený Ghosttrail.</p></article>
+        </div>
       </section>
 
       <section id="collections" class="searchable">
         <div class="section-title"><div><h2>Bounties & Collections</h2><p>Krátkodobé cíle + permanentní statistiky.</p></div></div>
-        <div class="grid"><article class="card"><h3>Daily / Weekly Bounties</h3><ul><li>Daily Seller — 256 itemů</li><li>Daily Contractor — 128 itemů do Orders</li><li>Daily Hunter — 50 hostile mobů</li><li>Weekly Order Master — 10 Orders</li><li>Weekly High Roller — vydělej $500k</li><li>Weekly Exterminator — 400 hostile mobů</li></ul></article><article class="card"><h3>Collections / Achievements</h3><p>Lifetime statistiky se nikdy neresetují. Sledují sell itemy, Orders, hostile kills, boss kills, crates a rare drops. Milestones dávají Shards, Keys, Skill Points a speciální tagy.</p></article></div>
+        <div class="grid"><article class="card"><h3>Daily / Weekly Bounties</h3><ul><li>Daily Seller — 256 itemů</li><li>Daily Contractor — 128 itemů do Orders</li><li>Daily Hunter — 50 hostile mobů</li><li>Weekly Order Master — 10 Orders</li><li>Weekly High Roller — vydělej $500k</li><li>Weekly Exterminator — 400 hostile mobů</li></ul></article><article class="card"><h3>Collections / Achievements</h3><p>Lifetime statistiky se nikdy neresetují. Sledují sell itemy, Orders, hostile kills, boss kills, crates, rare drops a v2.1 Lost Player Archive včetně finale consequences, ambushů a Echo trails. v3.0 rozšiřuje board na <b>22 achievementů</b> a přidává $1M / $10M / $100M wealth milestones. Milestones dávají Shards, Keys, Skill Points a speciální tagy. World Events přidávají Event Runner / <b>[EVENT_HUNTER]</b>. v3.0 navíc sleduje dungeon runs, clears, Keeper kills, Abyssal Cores a fastest clear a přidává Riftwalker / Dungeon Master.</p></article></div>
       </section>
 
       <section id="blackmarket" class="searchable">
         <div class="section-title"><div><h2>Black Market & Contracts</h2><p>Limitované nabídky jen během BLACK MARKET eventu.</p></div></div>
         <div class="grid">
-          <article class="card"><h3>Black Market Dealer</h3><p>Dealer generuje omezený stock za kombinaci <span class="green">$ + Shards</span>. Může nabídnout Keys, Elytru, Netherite, rare drops a občas i endgame relic.</p><div class="callout">Nákup u Dealera zvyšuje Threat, pokud máš aktivní Hideout.</div></article>
+          <article class="card"><h3>Black Market Dealer</h3><p>Dealer generuje omezený stock za kombinaci <span class="green">$ + Shards</span>. Může nabídnout Keys, Elytru, Netherite, rare drops a občas i endgame relic.</p><p>Od v1.6 má každý nový BLACK MARKET event tři Boss Hunt permits: <b>Warlord</b> ($900k + 22), <b>Ashen Executioner</b> ($1.1M + 26) a <b>Deepcore Colossus</b> ($1.35M + 30 Shards). Permity můžeš použít i po skončení eventu.</p><div class="callout">Nákup u Dealera zvyšuje Threat, pokud máš aktivní Hideout.</div></article>
           <article class="card"><h3>45min Contracts</h3><ul><li><b>Deep Miner:</b> $250k + 5 Shards — +20% mining sell, +50% Deepcore chance.</li><li><b>Market Insider:</b> $300k + 6 Shards — +20% Orders, +5% NPC AH cashback.</li><li><b>Bounty Hunter:</b> $275k + 5 Shards — +50% Sigil chance, 0.5% Shard / hostile kill.</li></ul></article>
+        </div>
+      </section>
+
+      <section id="bosses" class="searchable">
+        <div class="section-title"><div><h2>Black Market Boss Hunts</h2><p>Tři odlišné endgame PvE kontrakty. Permit koupíš u Dealera a použiješ později.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>⚔ Black Market Warlord</h3><p><code>/boss start warlord</code></p><ul><li>Overworld</li><li>320 HP • 12 min</li><li>Phase II 70% • Phase III 35%</li><li>Pillager/Vindicator reinforcements</li><li>$250k + 12 Shards + 1,500 XP</li><li><b>Warlord Insignia</b> guaranteed</li></ul></article>
+          <article class="card third"><h3>🔥 Ashen Executioner</h3><p><code>/boss start executioner</code></p><ul><li>Nether only</li><li>280 HP • 10 min</li><li>Phase II 65%: Blazes</li><li>Phase III 30%: Wither Skeletons + enrage</li><li>$325k + 15 Shards + 1,800 XP</li><li><b>Ashen Brand</b> guaranteed</li></ul></article>
+          <article class="card third"><h3>⛏ Deepcore Colossus</h3><p><code>/boss start colossus</code></p><ul><li>Overworld, launch Y ≤ 32</li><li>420 HP • 14 min</li><li>Phase II 70%: Silverfish</li><li>Phase III 35%: Cave Spiders + enrage</li><li>$400k + 18 Shards + 2,100 XP</li><li><b>Colossus Core</b> guaranteed</li></ul></article>
+          <article class="card"><h3>🧾 Permit ceny</h3><ul><li>Warlord — $900,000 + 22 Shards</li><li>Executioner — $1,100,000 + 26 Shards</li><li>Colossus — $1,350,000 + 30 Shards</li></ul><p>Stock je 1 kus každého permitu na nově vygenerovaný BLACK MARKET event.</p></article>
+          <article class="card"><h3>🎯 Společná pravidla</h3><ul><li>Jen jeden aktivní boss hunt.</li><li>Zůstaň do 96 bloků od bosse.</li><li>60 sekund mimo dosah = fail.</li><li>Fail spotřebuje permit.</li><li>Boss hunt nejde spustit během Hideout raidu.</li><li>Pokud je Hideout ve stejné dimenzi, musíš být 128+ bloků daleko.</li><li>Fight neničí bloky.</li></ul></article>
+        </div>
+        <div class="callout danger" style="margin-top:14px"><b>Pozor:</b> vítězství nad dedicated bossem přidává Threat. Colossus přidává nejvíc, takže fighty nedělej u hlavního bunkru.</div>
+        <div class="callout info" style="margin-top:10px"><b>v1.7:</b> duplicate trophies už nejsou jen na Collector/AH. Otevři <code>/bossforge</code> a vyrob z nich MYTHIC Boss Gear.</div>
+        <div class="callout" style="margin-top:10px"><b>v2.1:</b> Lost Player story finale může být quiet, already raided, scavenger ambush nebo vzácný ECHO chain vedoucí až do třetího Ghosttrail Vaultu.</div>
+      </section>
+
+      <section id="bossgear" class="searchable">
+        <div class="section-title"><div><h2>Boss Forge 2.0 & MYTHIC Gear</h2><p>Duplicate Boss Hunt trophies se mění na kompletní endgame set a dvě unikátní zbraně/nástroje.</p></div></div>
+        <div class="grid">
+          <article class="card third"><h3>⚔ Warlord Warhelm</h3><p><span class="pill mythic">MYTHIC</span> Netherite Helmet</p><ul><li>2× Warlord Insignia</li><li>4× Netherite Ingot</li><li>$1,250,000 + 35 Shards</li><li><b>Strength I</b> během Solo boss huntů a Hideout raidů</li></ul></article>
+          <article class="card third"><h3>⛏ Colossus Aegis</h3><p><span class="pill mythic">MYTHIC</span> Netherite Chestplate</p><ul><li>2× Colossus Core</li><li>8× Netherite Ingot</li><li>$1,850,000 + 45 Shards</li><li><b>Resistance I</b> při Y ≤ 32</li></ul></article>
+          <article class="card third"><h3>🦿 Triumvirate Legguards</h3><p><span class="pill mythic">MYTHIC</span> Netherite Leggings</p><ul><li>1× Colossus Core</li><li>6× Netherite Ingot</li><li>$1,650,000 + 45 Shards</li><li><b>Speed I</b> při ≤ 50% HP</li></ul></article>
+          <article class="card third"><h3>🔥 Ashen Greaves</h3><p><span class="pill mythic">MYTHIC</span> Netherite Boots</p><ul><li>2× Ashen Brand</li><li>4× Netherite Ingot</li><li>$1,400,000 + 40 Shards</li><li><b>Fire Resistance</b> kdykoliv jsi v Netheru</li></ul></article>
+          <article class="card third"><h3>⛏ Worldbreaker Pickaxe</h3><p><span class="pill mythic">MYTHIC</span> Netherite Pickaxe</p><ul><li>2× Colossus Core</li><li>6× Netherite Ingot</li><li>$2,750,000 + 65 Shards</li><li>Těží <b>3×3×1</b> rovinu podle směru pohledu</li><li>Extra bloky musí být vhodné pro pickaxe; block entities se přeskakují</li></ul></article>
+          <article class="card third"><h3>🗡 Boss Slayer</h3><p><span class="pill mythic">MYTHIC</span> Netherite Sword</p><ul><li>2× Warlord Insignia</li><li>5× Netherite Ingot</li><li>$3,250,000 + 75 Shards</li><li>Solo bosses <b>+18 damage</b></li><li>Wither / Dragon <b>+12</b>, ostatní hostiles <b>+4</b></li></ul></article>
+          <article class="card full"><h3>◆ 4-piece Boss Hunter Set Bonus</h3><p>Když máš všechny čtyři genuine armor pieces vybavené současně, každý Warlord / Executioner / Colossus kill navíc dává <b class="accent">+3 Shards + 250 Economy XP</b>.</p><p>Všechny kusy jsou normální Netherite základ, takže je můžeš enchantovat a opravovat. Mod je poznává podle chráněného <code>[MYTHIC] BOSS GEAR</code> lore markeru, ne jen podle názvu.</p></article>
         </div>
       </section>
 
@@ -207,21 +468,36 @@
           <tr><td>Collector Contract</td><td>$250k → $1M → $4M</td><td>+5 / +10 / +15% Collector cash</td></tr>
           <tr><td>Order Terminal</td><td>$500k → $2M → $7M</td><td>+2 / +4 / +6% Buy Order payout</td></tr>
           <tr><td>Bank Account</td><td>$300k → $2M → $10M</td><td>větší kapacita + vyšší interest</td></tr>
-          <tr><td>Market Scanner</td><td>$400k → $2.5M → $9M</td><td>AH deal labels → profit → Orders analysis</td></tr>
+          <tr><td>Market Scanner</td><td>$400k → $2.5M → $9M</td><td>AH deals → HOT markets → HOT/COLD + Orders</td></tr>
           <tr><td>Hideout Security</td><td>$750k → $3M → $12M</td><td>nižší Threat, menší raid loot cap, delší warning</td></tr>
+          <tr><td>Hideout Command Core</td><td>$2.5M + 25 → $12M + 100 → $30M + 200 Shards</td><td>Operations Wing → Rift Terminal → War Room</td></tr>
         </tbody></table></div>
       </section>
 
       <section id="vault" class="searchable">
         <div class="section-title"><div><h2>Ender Vault & Solo Bank</h2><p>Bezpečná vrstva progresu.</p></div></div>
-        <div class="grid"><article class="card"><h3>Expandable Ender Vault</h3><p>Start: 9 slotů. Maximum: 54 slotů. Obsah je oddělený od vanilla Ender Chest a je <span class="green"><b>100% raid-safe</b></span>. Pravý klik na Ender Chest otevírá Vault; Shift + pravý klik / <code>/vanillaec</code> otevře vanilla EC.</p></article><article class="card"><h3>Solo Bank</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Kapacita</th><th>Interest / reálnou hodinu</th></tr></thead><tbody><tr><td>0</td><td>$250k</td><td>0.05%</td></tr><tr><td>1</td><td>$1M</td><td>0.10%</td></tr><tr><td>2</td><td>$10M</td><td>0.15%</td></tr><tr><td>3</td><td>$100M</td><td>0.25%</td></tr></tbody></table></div><p>Offline interest se započítá maximálně za 24 hodin najednou. Bankovní peníze jsou raid-safe.</p></article></div>
+        <div class="grid"><article class="card"><h3>Expandable Ender Vault</h3><p>Start: 9 slotů. Maximum: 54 slotů. Obsah je oddělený od vanilla Ender Chest a je <span class="green"><b>100% raid-safe</b></span>. Pravý klik na Ender Chest otevírá Vault; Shift + pravý klik / <code>/vanillaec</code> otevře vanilla EC.</p></article><article class="card"><h3>Solo Bank</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Kapacita</th><th>Interest / reálnou hodinu</th></tr></thead><tbody><tr><td>0</td><td>$250k</td><td>0.05%</td></tr><tr><td>1</td><td>$1M</td><td>0.10%</td></tr><tr><td>2</td><td>$10M</td><td>0.15%</td></tr><tr><td>3</td><td>$100M</td><td>0.25%</td></tr></tbody></table></div><p>Offline interest se započítá maximálně za 24 hodin najednou. Bankovní peníze jsou <b>raid-safe i death-safe</b>. Bank GUI od v2.8 obsahuje také tlačítko Life Insurance.</p></article></div>
+      </section>
+
+      <section id="dungeon" class="searchable">
+        <div class="section-title"><div><h2>Abyssal Vault</h2><p>High-risk endgame dungeon navázaný přímo na Hideout Command Core.</p></div></div>
+        <div class="grid">
+          <article class="card"><h3>🔓 Unlock</h3><ul><li>registrovaný Hideout</li><li>Command Core II</li><li>Level 30 <b>nebo</b> Prestige I+</li><li>entry do 24 bloků od Hideout markeru</li><li>žádný combat, boss hunt ani Hideout raid</li></ul></article>
+          <article class="card"><h3>☠ Failure</h3><p>Entry resources se spotřebují při startu. Run skončí bez refundu při smrti, 12min timeoutu, více než 20s mimo arénu nebo přes <code>/dungeon leave</code>.</p><p>Disconnect nebo restart dobu offline do hard timeru nepřičítá.</p></article>
+          <article class="card"><h3>💜 Abyssal Keeper</h3><p>700 HP Ravager-class final boss. V 60% HP povolá Keeper's Shadows, ve 30% přejde do silnější final phase a přivolá Rift Executioners.</p></article>
+          <article class="card"><h3>◆ Abyssal Core</h3><p><span class="pill mythic">MYTHIC</span> trophy guaranteed za každý clear. Estimated Value / AH fair value: <b>$5,000,000</b>. Je to obchodovatelný důkaz clearu, ne běžný bulk `/sell` resource.</p></article>
+        </div>
+        <div class="callout info" style="margin-top:14px"><b>Tip:</b> dej <code>/hideout tp</code>, po 10s channelu otevři <code>/dungeon</code> a Rift Terminal už budeš mít v potřebném 24-block dosahu.</div>
       </section>
 
       <section id="hideout" class="searchable">
-        <div class="section-title"><div><h2>Hideouts, Threat & Raids</h2><p>Proč se vyplatí bunker, fake loot room a přesouvání base.</p></div></div>
+        <div class="section-title"><div><h2>Hideout Command Center, Threat & Raids</h2><p>Base security, operations hub a Rift Terminal v jednom systému.</p></div></div>
         <div class="grid">
+          <article class="card"><h3>🏠 Command Center</h3><p><code>/hideout</code> má od v3.0 pět řad a drží Threat intel, Security, raid returns, teleport i nový Command Core. Core I zapíná rychlé vstupy na Bank, Vault, Gear Forge, Boss Forge a Trophy Room.</p></article>
+          <article class="card"><h3>◆ Core II / III</h3><p>Core II spouští Rift Terminal pro Abyssal Vault. Core III se dá koupit až po prvním clearu a mění Hideout na War Room: levnější entry, +10 Shards a bonus reward roll za každý další clear.</p></article>
           <article class="card"><h3>Threat 0–100</h3><p><span class="green">0–24 HIDDEN</span> • 25–49 WATCHED • 50–74 EXPOSED • <span class="danger">75–100 HUNTED</span>.</p><p>Aktivita do 64 bloků od Hideoutu zvyšuje Threat. 128+ bloků pryč nebo jiná dimenze ho postupně snižuje.</p></article>
           <article class="card"><h3>Concealment</h3><p>Deep bunker má nejnižší signature. Povrchová base, velká koncentrace storage a Beacon tě dělají snadněji dohledatelným.</p><p>Přesun Hideoutu musí být alespoň 96 bloků daleko, má 20min cooldown a sníží Threat o 45%.</p></article>
+          <article class="card"><h3>🌀 10s Secure Teleport</h3><p>V Hideout GUI nebo přes <code>/hideout tp</code> spustíš 10sekundový channel zpět na uložený marker. Během channelu musíš stát na místě.</p><p>Jakýkoliv pohyb, změna dimenze nebo combat lock teleport zruší. Aktivní Boss Hunt / Hideout raid / Abyssal Vault se také počítá jako combat.</p></article>
           <article class="card"><h3>Scout Parties</h3><p>Od WATCHED mohou přijít Pillager scouti. Když je zlikviduješ včas: -4 Threat. Pokud přežijí, pokusí se najít Hideout.</p></article>
           <article class="card"><h3>Raids</h3><p>Seriózní riziko začíná od 50 Threat. Raid má 3 vlny, 45min cooldown a u vysokého Threatu může přijít Siege Ravager. Opuštění obrany na 90+ sekund znamená fail.</p></article>
           <article class="card"><h3>Storage Breach</h3><p>Raid neničí stavbu. Ve finální vlně může zabavit omezený počet itemů z block inventories u Hideout markeru. Bank + Ender Vault jsou vždy safe.</p></article>
@@ -235,7 +511,7 @@
         <div class="grid"><article class="card full"><h3>Nastavení odkazu ve hře</h3><p>Po publikování této složky přes GitHub Pages zkopíruj veřejnou adresu a jednou spusť:</p><p><code>/helpr set https://TVOJE_JMENO.github.io/solo-economy-wiki/</code></p><p>Od té chvíle <code>/helpr</code> a <code>/wiki</code> vypíšou klikací <b>[ OPEN SOLO ECONOMY WIKI ]</b>. URL se ukládá globálně do <code>.minecraft/config/solo-economy-help-url.txt</code>, takže změna odkazu nevyžaduje nový build modu.</p></article></div>
       </section>
 
-      <footer>Solo Economy Wiki • Fabric 1.21.1 • Wiki build pro v1.4. Web je čisté HTML/CSS/JS a nevyžaduje žádný backend.</footer>
+      <footer>Solo Economy Wiki • Fabric 1.21.1 • Wiki build pro v3.0. Web je čisté HTML/CSS/JS a nevyžaduje žádný backend.</footer>
     </main>
   </div>
 </div>
