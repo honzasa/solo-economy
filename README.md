@@ -1,20 +1,15 @@
-# Solo Economy Wiki — GitHub Pages
+# Solo Economy Wiki — v3.0
 
-Statická wiki pro Solo Economy Fabric 1.21.1.
+GitHub Pages wiki pro Solo Economy Fabric 1.21.1.
 
-## Publikování přes GitHub Pages
+## v3.0 — Hideout 2.0 & Abyssal Vault
 
-1. Na GitHubu vytvoř veřejný repository, doporučený název: `solo-economy-wiki`.
-2. Nahraj do rootu repository soubory z této složky (`index.html`, `.nojekyll`, README...).
-3. Otevři **Settings → Pages**.
-4. U **Build and deployment** zvol **Deploy from a branch**.
-5. Branch: `main`, folder: `/ (root)` a dej **Save**.
-6. Po chvíli dostaneš adresu ve tvaru:
-   `https://TVOJE_JMENO.github.io/solo-economy-wiki/`
-7. Ve hře jednou spusť:
-   `/helpr set https://TVOJE_JMENO.github.io/solo-economy-wiki/`
-8. Odteď `/helpr` nebo `/wiki` zobrazí klikací odkaz.
+Veřejná wiki dokumentuje nový **Hideout Command Center**, tři ranky Command Core, nový `/dungeon` Rift Terminal, čtyřfázový **Abyssal Vault**, Abyssal Keeper boss fight, dungeon rewards, Abyssal Core trophy a nové Riftwalker / Dungeon Master achievementy a tagy.
 
-## Editace wiki
+Zůstává v ní celý hráčský obsah z předchozích verzí: World Events 2.0, Death Risk / Life Insurance, Gear Forge, ekonomika, AH, progression, exploration, boss hunts, raids a LAN trading.
 
-Většinu obsahu najdeš přímo v `index.html`. Není potřeba npm, Node.js ani build systém.
+Tato GitHub Pages verze je určená hráčům a obsahuje pouze veřejnou dokumentaci modu.
+
+Nahraj obsah této složky do stejného GitHub Pages repository. Pokud se URL nezměnila, `/helpr` ve hře není potřeba znovu nastavovat.
+
+Viz `SETUP_GITHUB_PAGES.md` pro postup publikace.
